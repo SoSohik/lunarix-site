@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Creates its own socket-only Postgres 17 instance. No production URL accepted.
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+export LC_ALL=C
+PG_BIN="${PG_BIN:-$(pg_config --bindir)}"
+if ! "$PG_BIN/postgres" --version | rg -q 'PostgreSQL\) 17\.'; then
+  echo 'ERROR: install PostgreSQL 17 and set PG_BIN to its bin directory.' >&2
+  exit 1
+fi
+cmp supabase/migrations/20261208220000_subscriptions.sql supabase/apply_live.sql
+scratch="$(mktemp -d)"
+as_pg=()
+if [ "$(id -u)" = 0 ]; then
+  chown postgres:postgres "$scratch"
+  as_pg=(runuser -u postgres --)
+fi
+cleanup() {
+  "${as_pg[@]}" "$PG_BIN/pg_ctl" -D "$scratch/data" -m immediate stop >/dev/null 2>&1 || true
+  rm -rf "$scratch"
+}
+trap cleanup EXIT
+"${as_pg[@]}" "$PG_BIN/initdb" -D "$scratch/data" --no-locale --auth=trust >/dev/null
+mkdir "$scratch/socket"
+if [ "$(id -u)" = 0 ]; then chown postgres:postgres "$scratch/socket"; fi
+"${as_pg[@]}" "$PG_BIN/pg_ctl" -D "$scratch/data" \
+  -l "$scratch/postgres.log" -o "-F -k $scratch/socket -c listen_addresses=''" -w start >/dev/null
+export PGHOST="$scratch/socket" PGPORT=5432 PGUSER=postgres PGDATABASE=postgres
+unset PGHOSTADDR PGSERVICE PGSERVICEFILE PGOPTIONS
+psql -X -v ON_ERROR_STOP=1 -f supabase/tests/auth_shim.sql
+psql -X -v ON_ERROR_STOP=1 -f supabase/migrations/20261208220000_subscriptions.sql
+psql -X -v ON_ERROR_STOP=1 -f supabase/tests/subscriptions.sql
+echo 'PASS: migration and apply_live.sql match byte-for-byte; local PostgreSQL 17 only'
