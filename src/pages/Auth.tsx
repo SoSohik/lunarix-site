@@ -5,6 +5,8 @@ import { useAuth } from '../auth/context'
 import { useI18n } from '../i18n/context'
 import type { Key } from '../i18n/dict'
 import { backend } from '../lib/api'
+import { CodeStep } from '../components/CodeStep'
+import { LogoMark } from '../components/Logo'
 
 export function Auth() {
   const { t } = useI18n()
@@ -16,6 +18,8 @@ export function Auth() {
   const [username, setUsername] = useState('')
   const [msg, setMsg] = useState<{ kind: 'err' | 'ok'; text: string } | null>(null)
   const [busy, setBusy] = useState(false)
+  // Email waiting for its 6-digit signup code.
+  const [pending, setPending] = useState<string | null>(null)
 
   if (ready && user) return <Navigate to="/cabinet" replace />
 
@@ -24,15 +28,24 @@ export function Auth() {
     setBusy(true); setMsg(null)
     const r = mode === 'login' ? await backend.signIn(email, password) : await backend.signUp(email, password, username)
     setBusy(false)
+    if (!r.ok && r.error === 'email_not_confirmed') { await backend.resendSignupCode(email); setPending(email.trim()); return }
     if (!r.ok) { setMsg({ kind: 'err', text: t(`auth.err.${r.error}` as Key) || t('auth.err.generic') }); return }
-    if (r.needsConfirm) { setMsg({ kind: 'ok', text: t('auth.confirm') }); setMode('login'); return }
+    if (r.needsConfirm) { setPending(email.trim()); return }
     nav('/cabinet')
   }
 
   return (
     <section className="auth">
-      <motion.div className="auth__card" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>
-        <img className="auth__logo" src={`${import.meta.env.BASE_URL}icon.png`} alt="" width={72} height={72} />
+      <div className="auth__blob auth__blob--a" aria-hidden="true" />
+      <div className="auth__blob auth__blob--b" aria-hidden="true" />
+      <motion.div className="auth__card" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ type: 'spring', stiffness: 200, damping: 24 }}>
+        <LogoMark size={76} className="auth__logo" />
+        {pending ? (
+          <CodeStep title={t('code.signupTitle')} hint={t('code.signupHint', { email: pending })} cta={t('code.confirm')} startCooldown
+            onVerify={async (c) => { const r = await backend.verifySignupCode(pending, c); if (r.ok) nav('/cabinet'); return r }}
+            onResend={() => backend.resendSignupCode(pending)}
+            onBack={() => { setPending(null); setMode('login') }} />
+        ) : (<>
         <div className="tabs" role="tablist">
           {(['login', 'signup'] as const).map((m) => (
             <button key={m} type="button" role="tab" aria-selected={mode === m} className="tabs__btn" onClick={() => { setMode(m); setMsg(null) }}>
@@ -64,6 +77,7 @@ export function Auth() {
           </button>
           <p className="muted small">{t('auth.same')}</p>
         </form>
+        </>)}
       </motion.div>
     </section>
   )
