@@ -9,6 +9,8 @@ if ! "$PG_BIN/postgres" --version | rg -q 'PostgreSQL\) 17\.'; then
   exit 1
 fi
 cmp supabase/migrations/20261208220000_subscriptions.sql supabase/apply_live.sql
+cmp supabase/migrations/20261209120000_profiles.sql supabase/apply_live_profiles.sql
+cmp supabase/migrations/20261209130000_auth_2fa.sql supabase/apply_live_auth_2fa.sql
 scratch="$(mktemp -d)"
 as_pg=()
 if [ "$(id -u)" = 0 ]; then
@@ -20,7 +22,7 @@ cleanup() {
   rm -rf "$scratch"
 }
 trap cleanup EXIT
-"${as_pg[@]}" "$PG_BIN/initdb" -D "$scratch/data" --no-locale --auth=trust >/dev/null
+"${as_pg[@]}" "$PG_BIN/initdb" -D "$scratch/data" --no-locale -E UTF8 --auth=trust >/dev/null
 mkdir "$scratch/socket"
 if [ "$(id -u)" = 0 ]; then chown postgres:postgres "$scratch/socket"; fi
 "${as_pg[@]}" "$PG_BIN/pg_ctl" -D "$scratch/data" \
@@ -30,4 +32,9 @@ unset PGHOSTADDR PGSERVICE PGSERVICEFILE PGOPTIONS
 psql -X -v ON_ERROR_STOP=1 -f supabase/tests/auth_shim.sql
 psql -X -v ON_ERROR_STOP=1 -f supabase/migrations/20261208220000_subscriptions.sql
 psql -X -v ON_ERROR_STOP=1 -f supabase/tests/subscriptions.sql
-echo 'PASS: migration and apply_live.sql match byte-for-byte; local PostgreSQL 17 only'
+psql -X -v ON_ERROR_STOP=1 -f supabase/tests/profiles_seed.sql
+psql -X -v ON_ERROR_STOP=1 -f supabase/migrations/20261209120000_profiles.sql
+psql -X -v ON_ERROR_STOP=1 -f supabase/tests/profiles.sql
+psql -X -v ON_ERROR_STOP=1 -f supabase/migrations/20261209130000_auth_2fa.sql
+psql -X -v ON_ERROR_STOP=1 -f supabase/tests/auth_2fa.sql
+echo 'PASS: migrations and apply_live*.sql match byte-for-byte; local PostgreSQL 17 only'

@@ -2,3 +2,6 @@ project_id = "lunarix-local"
 
 [functions.create-checkout]
 verify_jwt = true
+
+[functions.email-2fa]
+verify_jwt = true

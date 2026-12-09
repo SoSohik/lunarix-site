@@ -15,7 +15,8 @@ pnpm lint && pnpm typecheck && pnpm test && pnpm build
 
 **Demo mode**: with no Supabase env (or `VITE_MOCK=1`) the site runs on an in-browser fake
 backend (`src/lib/api/mock.ts`). Demo keys: `DEMO-30D`, `DEMO-90D`, `DEMO-180D`,
-`DEMO-365D`, `DEMO-LIFETIME` (each once).
+`DEMO-365D`, `DEMO-LIFETIME` (each once). Every demo confirmation / 2FA code is `123456`;
+emails ending in `@banned.demo` / `@banned-forever.demo` show the ban screen.
 
 ## Backend contract
 
@@ -27,6 +28,16 @@ See the job's `CONTRACT.md`. The site uses:
   (and `retry_after_seconds`) instead of throwing.
 - Edge function `create-checkout {plan}` -> `{url}`. Until it exists (or returns no https url)
   the buy buttons show "оплата скоро".
+
+- Profiles (`supabase/migrations/20261209120000_profiles.sql`): RPCs `my_profile`,
+  `username_available`, `set_username`, `email_available`; table `profiles` (own-row update of
+  `display_name`, `bio`, `avatar_path`); bucket `avatars` (`<user id>/avatar.png`).
+- Auth codes + 2FA (`20261209130000_auth_2fa.sql`, Edge Function `email-2fa`): signup and email
+  change by 6-digit code, authenticator app (Supabase MFA) or code to email at each login.
+  Shared flow for site/launcher/admin: `docs/auth-flow.md`.
+- Ban: `my_active_ban()` from SoSohik/lunarix-admin (missing = not banned).
+
+Live apply steps (owner approval only): `supabase/LIVE_CHANGES.md`.
 
 All backend access goes through one interface, `Backend` in `src/lib/api/types.ts`.
 

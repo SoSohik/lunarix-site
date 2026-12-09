@@ -1,0 +1,20 @@
+{
+  "mailer_autoconfirm": false,
+  "mailer_otp_length": 6,
+  "mailer_otp_exp": 600,
+  "mailer_secure_email_change_enabled": false,
+  "mailer_subjects_confirmation": "Lunarix: код підтвердження {{ .Token }}",
+  "mailer_templates_confirmation_content": "<div style=\"font-family:sans-serif\"><h2>Lunarix</h2><p>Код підтвердження реєстрації:</p><p style=\"font-size:32px;font-weight:800;letter-spacing:6px\">{{ .Token }}</p><p>Введи його на сайті або в лаунчері. Діє 10 хвилин.</p></div>",
+  "mailer_subjects_email_change": "Lunarix: код зміни пошти {{ .Token }}",
+  "mailer_templates_email_change_content": "<div style=\"font-family:sans-serif\"><h2>Lunarix</h2><p>Код підтвердження нової пошти {{ .NewEmail }}:</p><p style=\"font-size:32px;font-weight:800;letter-spacing:6px\">{{ .Token }}</p><p>Діє 10 хвилин. Якщо це не ти, нічого не роби.</p></div>",
+  "mfa_totp_enroll_enabled": true,
+  "mfa_totp_verify_enabled": true,
+  "mfa_max_enrolled_factors": 10,
+  "smtp_host": "smtp.resend.com",
+  "smtp_port": "465",
+  "smtp_user": "resend",
+  "smtp_pass": "<RESEND_API_KEY: owner pastes it, never commit>",
+  "smtp_admin_email": "<no-reply@your-domain>",
+  "smtp_sender_name": "Lunarix",
+  "rate_limit_email_sent": 60
+}
