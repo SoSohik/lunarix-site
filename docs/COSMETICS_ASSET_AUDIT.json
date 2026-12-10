@@ -1,0 +1,935 @@
+{
+  "sourceRepo": "SoSohik/lunarix-client",
+  "sourceCommit": "b543470fd45527a44744f0a5e94fdf5104fffe64",
+  "authorization": "Gosha app confirmation 2026-12-10 09:13 UTC; owner-authorized site previews; exclude explicit other-author credits",
+  "included": [
+    {
+      "index": 0,
+      "name": "pulse_Cape 2",
+      "type": "CAPE",
+      "frames": 1,
+      "textureWidth": 1024,
+      "textureHeight": 512,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "82c6c147258b5c9d2646f4f8799433b21cad66c0d54f8fc59996e4adf36ad341",
+      "textureSha256": "1d54363c55b4409bd68df18fc2443bc5a61c10063bd9a3c1c0dc20d682b93f5f"
+    },
+    {
+      "index": 1,
+      "name": "pulse_Cape",
+      "type": "CAPE",
+      "frames": 1,
+      "textureWidth": 1024,
+      "textureHeight": 512,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "09b4870d64fbaa05c856eb1695c09a80bcbb20066d6446d9d45d7824ae1a6c9c",
+      "textureSha256": "663ac723235d3209081e66c98d66dcb569be55e6b2f928d87773ec53168b01eb"
+    },
+    {
+      "index": 2,
+      "name": "pulse_Dark_Cape",
+      "type": "CAPE",
+      "frames": 1,
+      "textureWidth": 2048,
+      "textureHeight": 1024,
+      "embeddedTextureMatches": false,
+      "canonicalModelSha256": "770297b8d2b0e22f8b8f429f31b4b0c23aae391c0ef25858043e939fa1c2dffc",
+      "textureSha256": "55e18589d55bcc3ff0bb4e859bcb01c0a6f62c6abce26e039cede1d82f23265d"
+    },
+    {
+      "index": 3,
+      "name": "akvi4_Cape_2",
+      "type": "CAPE",
+      "frames": 1,
+      "textureWidth": 2048,
+      "textureHeight": 1024,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "9fd26210f5ca00cece7844281839ed96416f0ea64514dc5988aacd2d3721f1c7",
+      "textureSha256": "c1991b04666f42f8f94fd60beb30cae62c21219e0b5ec71756725140233893b8"
+    },
+    {
+      "index": 4,
+      "name": "bro9i_Cape_3",
+      "type": "CAPE",
+      "frames": 1,
+      "textureWidth": 2048,
+      "textureHeight": 1024,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "a0d3194bab70ae5074515a9c197181d675912d4a1b5826e0f3cb717992e41459",
+      "textureSha256": "6516b0e79b29a000985a7facc8313e2997c28f106f4d68c8962b43e6c3dfcce4"
+    },
+    {
+      "index": 5,
+      "name": "bro9i_Cape_2",
+      "type": "CAPE",
+      "frames": 1,
+      "textureWidth": 2048,
+      "textureHeight": 1024,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "0685d4c8accc72c8078783bfcb40ddd5053b2131cdbf20100fb16cbc78a3feef",
+      "textureSha256": "d3e06ba2e83ce76632113b3de30f3eb642e05dfeb0d5931368b1530fc0685d5e"
+    },
+    {
+      "index": 6,
+      "name": "fluger_Fluger2 Cape",
+      "type": "CAPE",
+      "frames": 1,
+      "textureWidth": 2048,
+      "textureHeight": 1024,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "b9e1c7bed0f99942d154814e13cf91a70e7995dd68b399b39298547eeac66600",
+      "textureSha256": "f57904939c39309d06d1eda16ad60a9ec9c33f3fd763d79b1dcc045b3a5719cd"
+    },
+    {
+      "index": 7,
+      "name": "fluger_Fluger3 Cape",
+      "type": "CAPE",
+      "frames": 1,
+      "textureWidth": 2048,
+      "textureHeight": 1024,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "c5c3b717659a9843fa6356e11082a82aabb9c1574b2b79fd286a9c5ee81c7946",
+      "textureSha256": "96fd120cce5559859f143b1398aa1110b9772b35a1d454c0a7aa6b94834c9d6d"
+    },
+    {
+      "index": 8,
+      "name": "fluger_Fluger5 Cape",
+      "type": "CAPE",
+      "frames": 1,
+      "textureWidth": 2048,
+      "textureHeight": 1024,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "b61ea484e0fa7f9a4dc36d10e3add2de4ec166ecf12cbda0b40658b03b7dad00",
+      "textureSha256": "e73835ce76532287e028e0652e444bc8a961cbf89a064b50d489aa266185c6e5"
+    },
+    {
+      "index": 9,
+      "name": "bro9i_Cape",
+      "type": "CAPE",
+      "frames": 1,
+      "textureWidth": 2048,
+      "textureHeight": 1024,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "6ab7a2bbc96482c9d0c97ba202cee05e80cf0e146d5a2302d3e590b0a623d8a6",
+      "textureSha256": "a848191b23770ae694069bae002c49f9cfb5f3d2f000a6ea82fcf318375e969d"
+    },
+    {
+      "index": 10,
+      "name": "akvi4_Cape",
+      "type": "CAPE",
+      "frames": 1,
+      "textureWidth": 2048,
+      "textureHeight": 1024,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "beecfab59b4a4fc75b221d8868b2d924a70e6d7faea0631579c6e82b0eef0eec",
+      "textureSha256": "667c6a5d422adeeb2d0dcd00049cf3c9d03bd573337b475943443fc340eb41af"
+    },
+    {
+      "index": 11,
+      "name": "Diamond_sword Cape",
+      "type": "CAPE",
+      "frames": 11,
+      "textureWidth": 44,
+      "textureHeight": 374,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "f0b9a560d3bd1fab139d24c97f02c5bb4b07af36dd8df5b3a59689fe3e9c9278",
+      "textureSha256": "3360b14ca75dc65ec1f2e10a74f5644e8362eac227838b330fe1d981164a199b"
+    },
+    {
+      "index": 12,
+      "name": "Glitch Cape",
+      "type": "CAPE",
+      "frames": 14,
+      "textureWidth": 176,
+      "textureHeight": 1904,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "b3cd8e9cb90ac75b4660cbbce0e92dbc4fa29651e0bbb0cf67d4ff8a1f6e054f",
+      "textureSha256": "ce979df7af505f75254372048a325cf3cb24d026a8bf009d07f3eed803e0d5d0"
+    },
+    {
+      "index": 13,
+      "name": "Sweatgod Cape",
+      "type": "CAPE",
+      "frames": 5,
+      "textureWidth": 176,
+      "textureHeight": 680,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "9981b55f2e93c8da4abfe156834b521f7bd666dba6dc1113b7face7bfeb24394",
+      "textureSha256": "1f04b3ac3d020ea3b742c1f4c34e6bce92dbcd7d271f1399407dca0a7365bd38"
+    },
+    {
+      "index": 21,
+      "name": "Easter Wings",
+      "type": "WINGS",
+      "frames": 1,
+      "textureWidth": 128,
+      "textureHeight": 128,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "4bd752ff3299f01df8f8af99e1242d694b44d3e9194da1373bd01e237aa7b4f6",
+      "textureSha256": "761b96705d524fc3d2aa4eeb804bed9b4c1469a1333c439ee8f609c5eda1bfc3"
+    },
+    {
+      "index": 22,
+      "name": "Angel Wings",
+      "type": "WINGS",
+      "frames": 1,
+      "textureWidth": 516,
+      "textureHeight": 774,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "dab81c5be5946a3586c4e9e436a7c385ea4286580489fc48b04700f011d7d6ea",
+      "textureSha256": "ee77d351430f28880372b2251e017647f9d111e0955f799919c94120393ff925"
+    },
+    {
+      "index": 23,
+      "name": "Baby Dragon Wings",
+      "type": "WINGS",
+      "frames": 1,
+      "textureWidth": 64,
+      "textureHeight": 64,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "e9db9ff392fd74095090e132bd8eff9ba7ece799be2cc22c593f5c28eb5bdd01",
+      "textureSha256": "3e37b0f4f25c3452801ce18e06f99ccf9870c0fc6cb1a2975c983e7a07b68972"
+    },
+    {
+      "index": 24,
+      "name": "Dragon Wings Blue",
+      "type": "WINGS",
+      "frames": 1,
+      "textureWidth": 128,
+      "textureHeight": 128,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "43189b6debada37364a96d9f50311ed9afa4ed1410c93b5d00e0b2fe1bc93271",
+      "textureSha256": "a8219a2bef40f1e6f1a14a78cf5c796c0e0bfdfc645333c3af5c950fc5c6b411"
+    },
+    {
+      "index": 25,
+      "name": "Spider Wings",
+      "type": "WINGS",
+      "frames": 1,
+      "textureWidth": 256,
+      "textureHeight": 256,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "352e6f1a56e341eab8896f5db8d8a709f6fbbf32faf68d52609519313dd34c5e",
+      "textureSha256": "59c8007d0fb16ab59caf008f02956fa1d571586f4129681f280ef600a1773966"
+    },
+    {
+      "index": 47,
+      "name": "Radish Pet",
+      "type": "PET",
+      "frames": 1,
+      "textureWidth": 32,
+      "textureHeight": 32,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "46986a4eb0885a6c09b2f409a5ac2e12169f9f30a32c578df668e4a61138a917",
+      "textureSha256": "1f3fbd06cc3b711a7ed9a943eb3170f0a932d3e0e502e91ab0ee41d9f9b2808e"
+    },
+    {
+      "index": 48,
+      "name": "Demon Pet",
+      "type": "PET",
+      "frames": 1,
+      "textureWidth": 64,
+      "textureHeight": 64,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "6bc8c0a9e3310610e19e4cc8eabb8b2fb711ab1a51d9babed8583fa58335851a",
+      "textureSha256": "bdd7fcb79b1877f6dc9d0ec5d81707710e8b0aee9698a997c50d1d7a5b72f2f0"
+    },
+    {
+      "index": 49,
+      "name": "Angel Pet",
+      "type": "PET",
+      "frames": 1,
+      "textureWidth": 128,
+      "textureHeight": 128,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "2c9dc7d5f1c4de6dffd8908b36a3c46efa923d2161d9180610647bc0b55f358c",
+      "textureSha256": "e116049c3ed4ae9edd47a48a1caecb6fbe21fc90118d3d04b22fa198d64d40b9"
+    },
+    {
+      "index": 58,
+      "name": "Armadillo Hat",
+      "type": "HAT",
+      "frames": 30,
+      "textureWidth": 64,
+      "textureHeight": 1920,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "7f763ca12ba5514b319e6a7a3cb943aa0291aaae591c82454806bd887eaed526",
+      "textureSha256": "dbcf407f0a35fcf1b130af071fbb8962202c130e8127cb00f84ed8cb02b03c0f"
+    },
+    {
+      "index": 59,
+      "name": "Camel Hat",
+      "type": "HAT",
+      "frames": 15,
+      "textureWidth": 64,
+      "textureHeight": 960,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "08e7f0bfe67ebff66a551a93a6ce9b39241236ba3950b4905c0a554b48a961b6",
+      "textureSha256": "cdac5a6785b1ed45ab3fbc67451da6af613d9ad248d7925776b63cafa5ce413e"
+    },
+    {
+      "index": 60,
+      "name": "Chicken Hat",
+      "type": "HAT",
+      "frames": 1,
+      "textureWidth": 64,
+      "textureHeight": 64,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "8a2d912adac81f5c01122d069dc4e64aba82f387f64bce9ee723148c8a87f5dd",
+      "textureSha256": "8a94b90cafb763a382211074ce48dff78c8c55fdd4951a3d2d495623ccbbbe35"
+    },
+    {
+      "index": 61,
+      "name": "Frog Hat",
+      "type": "HAT",
+      "frames": 13,
+      "textureWidth": 64,
+      "textureHeight": 832,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "f4a50fcafa0b07419ff4f2f4007df26edc2ddf8dbd4c24986024313bdbb2da9a",
+      "textureSha256": "f4f7626cfd80b3be9d3f080270871155e661beb505b19ed66a81ca315017676c"
+    },
+    {
+      "index": 62,
+      "name": "Sheep Hat",
+      "type": "HAT",
+      "frames": 1,
+      "textureWidth": 64,
+      "textureHeight": 64,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "6d232256b675e5ef95d9a1cdfb9c513bcc6d354af10fe4b741b58f7e7fcff458",
+      "textureSha256": "843d3af2981d39cb2080f437044c76178399da8b4c86461c07556e8758c854f7"
+    },
+    {
+      "index": 76,
+      "name": "Armadillo Hat",
+      "type": "HAT",
+      "frames": 30,
+      "textureWidth": 64,
+      "textureHeight": 1920,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "1a46db110b0e886f172a59ea46483fa65286c74c75275d1c4877f1b25abb68d4",
+      "textureSha256": "dbcf407f0a35fcf1b130af071fbb8962202c130e8127cb00f84ed8cb02b03c0f"
+    },
+    {
+      "index": 77,
+      "name": "Camel Hat",
+      "type": "HAT",
+      "frames": 15,
+      "textureWidth": 64,
+      "textureHeight": 960,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "27128ac0346db50ab1bf0a94f95c78a5ed2ceb8b0554e73e44281ee778754469",
+      "textureSha256": "cdac5a6785b1ed45ab3fbc67451da6af613d9ad248d7925776b63cafa5ce413e"
+    },
+    {
+      "index": 78,
+      "name": "Chicken Hat",
+      "type": "HAT",
+      "frames": 1,
+      "textureWidth": 64,
+      "textureHeight": 64,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "0dc7c3fbac757576b0deafd0ac07d04ed062b6c9262ed38ae2796b04bb2d5d0c",
+      "textureSha256": "8a94b90cafb763a382211074ce48dff78c8c55fdd4951a3d2d495623ccbbbe35"
+    },
+    {
+      "index": 79,
+      "name": "Frog Hat",
+      "type": "HAT",
+      "frames": 13,
+      "textureWidth": 64,
+      "textureHeight": 832,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "89be41aee01244997b9801a65d18e0a1013a6b208f15438bc4b6456f935f44bf",
+      "textureSha256": "f4f7626cfd80b3be9d3f080270871155e661beb505b19ed66a81ca315017676c"
+    },
+    {
+      "index": 80,
+      "name": "Sheep Hat",
+      "type": "HAT",
+      "frames": 1,
+      "textureWidth": 64,
+      "textureHeight": 64,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "d5642254a6f31e7e442edef7bb345e0857e26373058679582e53ae0b7ccc9f1d",
+      "textureSha256": "843d3af2981d39cb2080f437044c76178399da8b4c86461c07556e8758c854f7"
+    },
+    {
+      "index": 93,
+      "name": "Angel Pet",
+      "type": "PET",
+      "frames": 1,
+      "textureWidth": 128,
+      "textureHeight": 128,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "7943ba72e4399569b12d0cf9948ca120a6c3d7c3508b6bb955444e8a85175099",
+      "textureSha256": "e116049c3ed4ae9edd47a48a1caecb6fbe21fc90118d3d04b22fa198d64d40b9"
+    },
+    {
+      "index": 94,
+      "name": "Demon Pet",
+      "type": "PET",
+      "frames": 1,
+      "textureWidth": 64,
+      "textureHeight": 64,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "72b8dd03c9edfd50aa9294f3efe4b0f45b7852aff8081e7f1cc6eb935465aa97",
+      "textureSha256": "bdd7fcb79b1877f6dc9d0ec5d81707710e8b0aee9698a997c50d1d7a5b72f2f0"
+    },
+    {
+      "index": 95,
+      "name": "Radish Pet",
+      "type": "PET",
+      "frames": 1,
+      "textureWidth": 32,
+      "textureHeight": 32,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "dcf42a221350f4510e95f52a7f4d925d3b8d5da6308dc0efa582d953f0eefc38",
+      "textureSha256": "1f3fbd06cc3b711a7ed9a943eb3170f0a932d3e0e502e91ab0ee41d9f9b2808e"
+    },
+    {
+      "index": 104,
+      "name": "Angel Wings",
+      "type": "WINGS",
+      "frames": 1,
+      "textureWidth": 516,
+      "textureHeight": 774,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "4f3fa5dae1f74a6cf171efb15e4d2139c6ed42890878ff922341e9ccf15d07fa",
+      "textureSha256": "ee77d351430f28880372b2251e017647f9d111e0955f799919c94120393ff925"
+    },
+    {
+      "index": 105,
+      "name": "Baby Dragon Wings",
+      "type": "WINGS",
+      "frames": 1,
+      "textureWidth": 64,
+      "textureHeight": 64,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "17baf60675b522c7043bb240f734eb39a451a90cc1c8ba96362fe5fd69f54a27",
+      "textureSha256": "3e37b0f4f25c3452801ce18e06f99ccf9870c0fc6cb1a2975c983e7a07b68972"
+    },
+    {
+      "index": 106,
+      "name": "Dragon Wings Blue",
+      "type": "WINGS",
+      "frames": 1,
+      "textureWidth": 128,
+      "textureHeight": 128,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "3f8aed6e61a6859760f7bd99a0c80485172f6bbc4a4f3de0b91b63fa1c6b5bec",
+      "textureSha256": "a8219a2bef40f1e6f1a14a78cf5c796c0e0bfdfc645333c3af5c950fc5c6b411"
+    },
+    {
+      "index": 107,
+      "name": "Spider Wings",
+      "type": "WINGS",
+      "frames": 1,
+      "textureWidth": 256,
+      "textureHeight": 256,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "743eb6d8de54bab5bc2b2777de750eae133453e2fff806adb56ccbb07cee5217",
+      "textureSha256": "59c8007d0fb16ab59caf008f02956fa1d571586f4129681f280ef600a1773966"
+    },
+    {
+      "index": 108,
+      "name": "Easter Wings",
+      "type": "WINGS",
+      "frames": 1,
+      "textureWidth": 128,
+      "textureHeight": 128,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "6c96aa48fab78b8f1459f4b397cba48c1ed0c3c29c9c7967c7506154f5eb0833",
+      "textureSha256": "761b96705d524fc3d2aa4eeb804bed9b4c1469a1333c439ee8f609c5eda1bfc3"
+    },
+    {
+      "index": 113,
+      "name": "custom_3d_glasses",
+      "type": "HAT",
+      "frames": 1,
+      "textureWidth": 64,
+      "textureHeight": 96,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "fb0d667566506899c99f2b751fdf23482617fc2cf42a297e4dbebb710fdd9af6",
+      "textureSha256": "f28f5c585137fde343f6446e7453d1d8694b4f50a624330511963dd6a02be84b"
+    },
+    {
+      "index": 114,
+      "name": "custom_chef_hat",
+      "type": "HAT",
+      "frames": 1,
+      "textureWidth": 64,
+      "textureHeight": 64,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "d6e72864ebad779e6e6bc976351004e3de8c8eddfe197cac201922b309a9c7ec",
+      "textureSha256": "b5716f92675f2c2f700497e84a85583b282f0fbb66049cb3de4aede8084b23ce"
+    },
+    {
+      "index": 115,
+      "name": "custom_newsboy_cap",
+      "type": "HAT",
+      "frames": 1,
+      "textureWidth": 64,
+      "textureHeight": 64,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "352b548da194ec508c3ad70db102673858d9396bcda27d9c3984492fe8265661",
+      "textureSha256": "d80256dc0a3e3a00864876a0456ce7ef43ce083863469d23cf2acf1d8111c61d"
+    },
+    {
+      "index": 116,
+      "name": "custom_orange_cat",
+      "type": "HAT",
+      "frames": 1,
+      "textureWidth": 64,
+      "textureHeight": 32,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "70a57c718245e3e4fb86c10e782a83f6127a4c0ece565d4a5a56aa2216d4383c",
+      "textureSha256": "3323eaaf74f8eaf36ce26ea0d849d758bd7aa7338b93c2133dcb436ce35051d5"
+    },
+    {
+      "index": 117,
+      "name": "custom_plaid_hat",
+      "type": "HAT",
+      "frames": 1,
+      "textureWidth": 64,
+      "textureHeight": 64,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "bc8ef0e8e031ae0f736cfc7ad295ab31b6fc87e3512b1cc0813708fe34de6f87",
+      "textureSha256": "46672f47a779e79c41dfa78c044e27b77f28aa1da7ffb3da22593afb0f6279c7"
+    },
+    {
+      "index": 118,
+      "name": "custom_straw_hat",
+      "type": "HAT",
+      "frames": 1,
+      "textureWidth": 64,
+      "textureHeight": 64,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "17902f6057366bf5cbdb40594ce13a26cabd78172ac17a885c1e23fdb331174f",
+      "textureSha256": "7f0966c9b379081df975e1f8b926a213ebe77afd72702a940184cafda4775293"
+    },
+    {
+      "index": 119,
+      "name": "custom_top_hat",
+      "type": "HAT",
+      "frames": 1,
+      "textureWidth": 256,
+      "textureHeight": 256,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "2998b40ca7aa32fcdc58d80458adecf647c15bce76b5589950f51b60635b0d9c",
+      "textureSha256": "d75842df8e3ff73e80ddaf7850893b904f766deae465cd7ee5534ef51a910f91"
+    },
+    {
+      "index": 120,
+      "name": "custom_traffic_cone",
+      "type": "HAT",
+      "frames": 1,
+      "textureWidth": 64,
+      "textureHeight": 64,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "187cc8c3afb9c49fc67dca9cc9217be9cca3b3348472c4cbdcf98ad3610894d9",
+      "textureSha256": "235372bdbd543599b741bf66786c26b0f96a101ce3b0f33a5097ca676f884128"
+    },
+    {
+      "index": 121,
+      "name": "custom_ushanka_initial",
+      "type": "HAT",
+      "frames": 1,
+      "textureWidth": 64,
+      "textureHeight": 64,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "9aa089f2e0a9896d443ee6aa11d78c0fdf1d57263c82cffd7d59b6deb69dd3ad",
+      "textureSha256": "476a439e481f3f738dc16ee929cd65109c5934e441cec10532da86cb3d6e51fc"
+    },
+    {
+      "index": 122,
+      "name": "custom_ushanka_original",
+      "type": "HAT",
+      "frames": 1,
+      "textureWidth": 64,
+      "textureHeight": 64,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "2e4db6827f6580d394b7e294371628157ea4ff51e08e3d1fa12f50f8f5467f40",
+      "textureSha256": "ad8b427dfed689f062817948f8f37a5297650b62a4208805df2ab10691c97fac"
+    },
+    {
+      "index": 123,
+      "name": "custom_ushanka_overhaul",
+      "type": "HAT",
+      "frames": 1,
+      "textureWidth": 64,
+      "textureHeight": 64,
+      "embeddedTextureMatches": true,
+      "canonicalModelSha256": "5980ef79b3ae3c5b1f93b46a33ce97a835bd5042a5a320a7546a15a7751e7974",
+      "textureSha256": "7af439d54ff96f4f5c0182d511dbec3ccfa2fe6a8d622c6314fd60f6ce15cf3f"
+    }
+  ],
+  "excluded": [
+    {
+      "index": 14,
+      "name": "pulse_Wings",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 15,
+      "name": "pulse_Dark Wings",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 16,
+      "name": "pulse_Ghoul Wings",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 17,
+      "name": "pulse_Rocker Wings",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 18,
+      "name": "wota_Wings",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 19,
+      "name": "fluger_Wings",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 20,
+      "name": "bro9i_Trident Wings",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 26,
+      "name": "Vulcano Wings",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 27,
+      "name": "pulse_Katana Back",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 28,
+      "name": "pulse_Frog Backpack",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 29,
+      "name": "Backpack 5",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 30,
+      "name": "Backpack 6",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 31,
+      "name": "Backpack 7",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 32,
+      "name": "Backpack 8",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 33,
+      "name": "Backpack 4",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 34,
+      "name": "Backpack 9",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 35,
+      "name": "Backpack 3",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 36,
+      "name": "Backpack 2",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 37,
+      "name": "Backpack 1",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 38,
+      "name": "pulse_Pet 4",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 39,
+      "name": "pulse_Pet 3",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 40,
+      "name": "pulse_Pet 2",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 41,
+      "name": "pulse_Pet 1",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 42,
+      "name": "pulse_Cake Pet",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 43,
+      "name": "pulse_Bee",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 44,
+      "name": "akvi4_Pet 2",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 45,
+      "name": "fluger_Pet",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 46,
+      "name": "bro9i_Diamond Pet",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 50,
+      "name": "pulse_Dark Hat",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 51,
+      "name": "pulse_Nimb",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 52,
+      "name": "pulse_Leaf Hat",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 53,
+      "name": "pulse_Frog Hat",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 54,
+      "name": "bro9i_Hat Mask",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 55,
+      "name": "akvi4_Penguin Hat",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 56,
+      "name": "fluger_Hat",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 57,
+      "name": "pulse_Bear Hat",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 63,
+      "name": "Goyard Crossbody",
+      "reason": "No matching bundled PNG; client does not load this item"
+    },
+    {
+      "index": 64,
+      "name": "pulse_Katana Back",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 65,
+      "name": "Backpack 1",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 66,
+      "name": "Backpack 2",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 67,
+      "name": "Backpack 3",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 68,
+      "name": "Backpack 4",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 69,
+      "name": "Backpack 5",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 70,
+      "name": "Backpack 6",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 71,
+      "name": "Backpack 7",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 72,
+      "name": "Backpack 8",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 73,
+      "name": "Backpack 9",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 74,
+      "name": "pulse_Frog Backpack",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 75,
+      "name": "pulse_Dark Hat",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 81,
+      "name": "fluger_Hat",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 82,
+      "name": "bro9i_Hat Mask",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 83,
+      "name": "akvi4_Penguin Hat",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 84,
+      "name": "pulse_Bear Hat",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 85,
+      "name": "pulse_Frog Hat",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 86,
+      "name": "pulse_Leaf Hat",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 87,
+      "name": "pulse_Nimb",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 88,
+      "name": "pulse_Cake Pet",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 89,
+      "name": "pulse_Pet 1",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 90,
+      "name": "pulse_Pet 2",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 91,
+      "name": "pulse_Pet 3",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 92,
+      "name": "pulse_Pet 4",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 96,
+      "name": "fluger_Pet",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 97,
+      "name": "bro9i_Diamond Pet",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 98,
+      "name": "akvi4_Pet 2",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 99,
+      "name": "pulse_Bee",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 100,
+      "name": "pulse_Dark Wings",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 101,
+      "name": "pulse_Ghoul Wings",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 102,
+      "name": "pulse_Wings",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 103,
+      "name": "Vulcano Wings",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 109,
+      "name": "fluger_Wings",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 110,
+      "name": "bro9i_Trident Wings",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 111,
+      "name": "wota_Wings",
+      "reason": "Explicit author credit: LuckyVIP"
+    },
+    {
+      "index": 112,
+      "name": "pulse_Rocker Wings",
+      "reason": "Explicit author credit: LuckyVIP"
+    }
+  ]
+}

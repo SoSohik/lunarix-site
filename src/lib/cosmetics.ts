@@ -39,31 +39,16 @@ export async function loadTexture(file: File, kind: TextureKind): Promise<string
   } finally { bitmap.close() }
 }
 
-/** Original abstract mannequin + sample cape; not a launcher item or an entitlement. */
-export function sampleTexture(kind: TextureKind, variant = 'orbit'): string {
+/** Neutral abstract base skin, not a catalog cosmetic. No demo cape generation. */
+export function mannequinTexture(): string {
   const canvas = document.createElement('canvas')
-  canvas.width = 64; canvas.height = kind === 'skin' ? 64 : 32
+  canvas.width = 64; canvas.height = 64
   const c = canvas.getContext('2d')!
-  c.fillStyle = kind === 'skin' ? '#9d8cff' : '#251e3d'
-  c.fillRect(0, 0, 64, canvas.height)
-  if (kind === 'skin') {
-    c.fillStyle = '#30284d'; c.fillRect(0, 16, 64, 48)
-    c.fillStyle = '#9d8cff66'; c.fillRect(0, 16, 64, 48)
-    c.fillStyle = '#9d8cff'; c.fillRect(20, 20, 8, 12)
-    c.fillStyle = '#c6ff3d'; c.fillRect(9, 11, 2, 1); c.fillRect(13, 11, 2, 1)
-    c.fillRect(22, 22, 4, 2)
-  } else {
-    for (const x of [1, 12]) {
-      c.fillStyle = variant === 'orbit' ? '#c6ff3d' : '#ff5fb0'
-      c.fillRect(x, 1, 10, 2); c.fillRect(x, 15, 10, 2)
-      if (variant === 'orbit') {
-        c.fillRect(x + 2, 5, 5, 7)
-        c.fillStyle = '#251e3d'; c.fillRect(x + 4, 4, 4, 6)
-        c.fillStyle = '#c6ff3d'; c.fillRect(x + 7, 5, 1, 1)
-      } else {
-        for (let y = 4; y < 14; y++) c.fillRect(x + (y % 5), y, 3, 1)
-      }
-    }
-  }
+  c.fillStyle = '#9d8cff'; c.fillRect(0, 0, 64, 64)
+  c.fillStyle = '#30284d'; c.fillRect(0, 16, 64, 48)
+  c.fillStyle = '#9d8cff66'; c.fillRect(0, 16, 64, 48)
+  c.fillStyle = '#9d8cff'; c.fillRect(20, 20, 8, 12)
+  c.fillStyle = '#c6ff3d'; c.fillRect(9, 11, 2, 1); c.fillRect(13, 11, 2, 1)
+  c.fillRect(22, 22, 4, 2)
   return canvas.toDataURL('image/png')
 }

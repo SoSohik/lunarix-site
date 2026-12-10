@@ -9,3 +9,8 @@ evidence/
 
 proof/
 proof-equip/
+
+proof-client/
+proof-pending/
+
+__pycache__/

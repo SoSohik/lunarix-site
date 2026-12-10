@@ -1,6 +1,6 @@
 import type { Lang } from './dict'
 const en = {
-  title: 'Account equipment', hint: 'Choose only items your signed-in account owns. Local PNGs and fitting-room samples cannot be equipped.',
+  title: 'Account equipment', hint: 'Choose only items your signed-in account owns. Local PNGs and public catalog previews cannot be equipped.',
   login: 'Log in to view your collection', refresh: 'Refresh collection', loading: 'Loading account collection…',
   empty: 'No owned items are available for this account. Nothing has been granted or purchased.',
   equipped: 'Equipped', equip: 'Equip', unequip: 'Unequip', saved: 'Saved to your account. This does not yet change the running game.',
@@ -17,7 +17,7 @@ const en = {
 }
 type Copy = Record<keyof typeof en, string>
 const ua: Copy = {
-  title: 'Косметика акаунта', hint: 'Вибирай лише речі, які належать твоєму акаунту. Локальні PNG і зразки примірочної вдягнути не можна.',
+  title: 'Косметика акаунта', hint: 'Вибирай лише речі, які належать твоєму акаунту. Локальні PNG і публічні прев’ю каталогу вдягнути не можна.',
   login: 'Увійти, щоб побачити колекцію', refresh: 'Оновити колекцію', loading: 'Завантажуємо колекцію акаунта…',
   empty: 'Для цього акаунта немає доступних власних речей. Нічого не видано й не придбано.',
   equipped: 'Вдягнено', equip: 'Вдягнути', unequip: 'Зняти', saved: 'Збережено в акаунті. Це поки не змінює запущену гру.',
@@ -33,7 +33,7 @@ const ua: Copy = {
   generic: 'Не вдалося підтвердити стан акаунта. Збереження могло дійти до сервера; онови колекцію перед повтором.',
 }
 const ru: Copy = {
-  title: 'Косметика аккаунта', hint: 'Выбирай только вещи своего аккаунта. Локальные PNG и образцы примерочной надеть нельзя.',
+  title: 'Косметика аккаунта', hint: 'Выбирай только вещи своего аккаунта. Локальные PNG и публичные превью каталога надеть нельзя.',
   login: 'Войти, чтобы увидеть коллекцию', refresh: 'Обновить коллекцию', loading: 'Загружаем коллекцию аккаунта…',
   empty: 'Для этого аккаунта нет доступных собственных вещей. Ничего не выдано и не куплено.',
   equipped: 'Надето', equip: 'Надеть', unequip: 'Снять', saved: 'Сохранено в аккаунте. Это пока не меняет запущенную игру.',

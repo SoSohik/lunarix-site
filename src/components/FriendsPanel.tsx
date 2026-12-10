@@ -91,7 +91,7 @@ export function FriendsPanel() {
         <button className="btn btn--ghost btn--small" type="button" disabled={loading || busy} onClick={() => { void refresh() }}>{t('social.refresh')}</button>
       </div>
       <p className="muted">{t(backend.mock ? 'social.demo' : 'social.hint')}</p>
-      {error && <p className="msg msg--err" role="alert">{t(`social.error.${error}`)}</p>}
+      {error && <p className={error === 'backend_pending' ? 'msg msg--pending' : 'msg msg--err'} role={error === 'backend_pending' ? 'status' : 'alert'}>{t(`social.error.${error}`)}</p>}
       {notice && <p className="msg msg--ok" role="status">{t('social.saved')}</p>}
       {loading ? <p role="status">{t('cab.loading')}</p> : data?.linked === false ? (
         <p role="status">{t('social.unlinked')}</p>

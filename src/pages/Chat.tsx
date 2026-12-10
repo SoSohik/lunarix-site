@@ -53,15 +53,15 @@ function ChatRoom() {
   return <div className="chat-room">
     {backend.mock && <p className="chip chip--pink">{c.demo}</p>}
     <div className="chat-toolbar"><p className="muted small">{c.hint}</p><button className="btn btn--ghost btn--small" onClick={() => void refresh()} disabled={busy}>{c.refresh}</button></div>
-    {error && <p role="alert">{c[error]}</p>}
+    {error && <p className={error === 'backend_pending' ? 'msg msg--pending' : 'msg msg--err'} role={error === 'backend_pending' ? 'status' : 'alert'}>{c[error]}</p>}
     <ol className="chat-history" aria-label={c.title} aria-busy={!loaded}>
       {rows.map(row => <li key={row.id}><div className="chat-meta"><strong>{row.author}</strong><time dateTime={row.created_at}>{new Date(row.created_at).toLocaleString(lang === 'ua' ? 'uk-UA' : lang)}</time></div><p>{row.body}</p></li>)}
     </ol>
     {loaded && !error && !rows.length && <p className="muted">{c.empty}</p>}
     <form onSubmit={send} className="chat-compose">
       <label htmlFor="chat-message">{c.label}</label>
-      <textarea id="chat-message" value={draft} onChange={e => setDraft(e.target.value)} maxLength={1000} rows={3} disabled={busy} aria-describedby="chat-count" />
-      <div className="chat-toolbar"><span id="chat-count" className="muted small">{[...draft.trim()].length}/500</span><button className="btn" disabled={busy || !validChatText(draft)}>{busy ? c.loading : c.send}</button></div>
+      <textarea id="chat-message" value={draft} onChange={e => setDraft(e.target.value)} maxLength={1000} rows={3} disabled={busy || error === 'backend_pending'} aria-describedby="chat-count" />
+      <div className="chat-toolbar"><span id="chat-count" className="muted small">{[...draft.trim()].length}/500</span><button className="btn" disabled={busy || error === 'backend_pending' || !validChatText(draft)}>{busy ? c.loading : c.send}</button></div>
       {uncertain && <p role="status" className="muted small">{c.retry}</p>}
     </form>
   </div>

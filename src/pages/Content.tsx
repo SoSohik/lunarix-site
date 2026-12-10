@@ -99,10 +99,10 @@ function ContentEditor({ uid }: { uid: string | null }) {
       {(['editor', 'catalog', 'cloud', 'queue'] as const).map((id) => <button key={id} type="button" onClick={() => window.document.getElementById(id)?.scrollIntoView({ behavior: 'instant', block: 'start' })}>{id === 'editor' ? c.local : c[id]}</button>)}
     </nav>
     {backend.mock && <p className="msg">{c.demo}</p>}
-    {remoteError && <p className="msg msg--err" role="status">{c[`error_${remoteError}`]}</p>}
+    {remoteError && <p className={remoteError === 'backend_pending' || remoteError === 'queue_disabled' ? 'msg msg--pending' : 'msg msg--err'} role="status">{c[`error_${remoteError}`]}</p>}
     {!enabled && <p className="content__gate">{c.disabled}</p>}
     <div aria-live="polite" className="content__feedback">
-      {error && <p className="msg msg--err" role="alert">{c[`error_${error}`]}</p>}
+      {error && <p className={error === 'backend_pending' || error === 'queue_disabled' ? 'msg msg--pending' : 'msg msg--err'} role={error === 'backend_pending' || error === 'queue_disabled' ? 'status' : 'alert'}>{c[`error_${error}`]}</p>}
       {notice && <p className="msg">{notice}</p>}
     </div>
     <div className="content__workspace">

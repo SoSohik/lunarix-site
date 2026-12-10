@@ -13,5 +13,6 @@ jobs:
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
+      - run: python3 -m unittest discover -s scripts -p 'test_bake_client_cosmetic.py'
       - run: pnpm test
       - run: pnpm build

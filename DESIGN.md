@@ -27,3 +27,25 @@ An app surface, not a new marketing theme: preserve Candy Orbit's grape surfaces
 References stay the existing Discord/Modrinth direction: gamer-lobby density and controls (Modrinth), rounded expressive display and separated fill planes (Discord). Deliberate deviation: one asymmetric working mannequin stage instead of a decorative asset grid. No third-party images; all sample pixel art is original. Scoped radii use 14/22/32px tokens; standard 24/28/32px spacing; lime pressed states and native accessible controls.
 
 Visual review: increase original mannequin limb contrast against the grape stage; initial rear angle exposes the cape. Desktop/mobile and UA/EN/RU reviewed with reduced motion.
+
+
+### Real-client catalog
+Below the local mannequin, a separate static item turntable uses the same grape
+fill planes, lime native range/reset and 14/22px input/card radii. Desktop pairs
+the large transparent model stage with concise limitations; mobile stacks them.
+Only owner-authorized client assets are pictured; explicit other-author credits
+are excluded. Static first-frame/item-only and no-ownership labels remain visible.
+The original sample-only mannequin is not disguised as an equipped client model.
+
+
+### Mobile app cleanup (owner screenshot)
+App workflow order: real client catalog → optional local PNG disclosure → account
+equipment. No demo cape cards, default cape or sample-cape generator. Keep the
+neutral base mannequin only within the optional upload controls.
+Existing Discord/Modrinth anchors still apply: grape fill planes, display28/44,
+body14/16/18, 14/22/32 radii, 16/24/32 spacing, lime actions. Considered keeping
+the floating mobile header with anchor offsets versus removing it from the
+scrolling work area; chose normal document flow for all non-home routes at≤900px,
+so it cannot cover content mid-scroll. Landing keeps sticky navigation.
+Backend-not-ready uses a legible neutral status surface, never success or an
+invented empty collection; actual failed/uncertain operations remain errors.

@@ -40,7 +40,7 @@ export function Header() {
   ]
 
   return (
-    <header className="header">
+    <header className={`header${pathname === '/' ? '' : ' header--app'}`}>
       <div className="header__bar">
         <Link to="/" className="brand" aria-label="Lunarix"><Wordmark /></Link>
         <nav className="header__nav" aria-label="Lunarix">

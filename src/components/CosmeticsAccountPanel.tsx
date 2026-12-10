@@ -57,7 +57,7 @@ function AccountItems({ ownerId }: { ownerId: string }) {
     {backend.mock && <p className="small muted">{c.demo}</p>}
     <button type="button" className="btn btn--ghost btn--small" disabled={busy} onClick={() => { void act() }}>{c.refresh}</button>
     {busy && <p role="status">{c.loading}</p>}
-    {error && <p className="msg msg--err" role="alert">{c[error]}</p>}
+    {error && <p className={error === 'backend_pending' ? 'msg msg--pending' : 'msg msg--err'} role={error === 'backend_pending' ? 'status' : 'alert'}>{c[error]}</p>}
     {saved && <p className="msg msg--ok" role="status">{c.saved}</p>}
     {data && !data.owned.length && <p role="status">{c.empty}</p>}
     {data && <ul className="cos-account-items">{data.owned.map(item => {

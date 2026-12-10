@@ -412,3 +412,12 @@ button, input, textarea { font: inherit; color: inherit; }
 /* Distribution status uses the existing Candy Orbit type/spacing tokens. */
 .launcher-download { min-width: 0; max-width: 100%; }
 .launcher-download__status { max-width: 32ch; margin: 8px 0 0; font-size: 12px; line-height: 1.5; }
+
+
+/* App tabs on small screens: keep every line reachable instead of behind glass.
+   Marketing home retains its floating sticky navigation. Drawer stays fixed. */
+@media (max-width: 900px) {
+  .header--app { position: relative; top: auto; }
+  .header--app .header__bar { background: var(--surface-1); }
+}
+.msg--pending { margin: 16px 0 0; color: var(--muted); background: var(--surface-2); padding: 16px; border-radius: var(--r-sm); font-weight: 400; overflow-wrap: anywhere; }
