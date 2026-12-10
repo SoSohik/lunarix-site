@@ -1,18 +1,18 @@
 import { useCallback, useEffect, useRef, useState, type ChangeEvent } from 'react'
+import { ClientCosmetics } from '../components/ClientCosmetics'
 import { CosmeticsAccountPanel } from '../components/CosmeticsAccountPanel'
 import { CosmeticMannequin } from '../components/CosmeticMannequin'
 import { useI18n } from '../i18n/context'
 import { COSMETICS_COPY } from '../i18n/cosmetics'
-import { COSMETIC_TYPES, loadTexture, sampleTexture, type CosmeticType, type TextureKind } from '../lib/cosmetics'
+import { COSMETIC_TYPES, loadTexture, mannequinTexture, type CosmeticType, type TextureKind } from '../lib/cosmetics'
 import '../styles/cosmetics.css'
 
 export function Cosmetics() {
   const { lang } = useI18n()
   const c = COSMETICS_COPY[lang]
-  const [samples] = useState(() => ({ skin: sampleTexture('skin'), orbit: sampleTexture('cape'), pulse: sampleTexture('cape', 'pulse') }))
+  const [baseSkin] = useState(mannequinTexture)
   const [skin, setSkin] = useState<string | null>(null)
   const [cape, setCape] = useState<string | null>(null)
-  const [selection, setSelection] = useState('orbit')
   const [type, setType] = useState<CosmeticType>('CAPE')
   const [yaw, setYaw] = useState(155)
   const [zoom, setZoom] = useState(1.4)
@@ -28,11 +28,8 @@ export function Cosmetics() {
   }, [invalidate])
   function clearInputs() { inputs.current.forEach(el => { if (el) el.value = '' }) }
   function reset() {
-    generation.current++; setSkin(null); setCape(null); setSelection('orbit')
+    generation.current++; setSkin(null); setCape(null)
     setYaw(155); setZoom(1.4); setSlim(false); setStatus('ready'); clearInputs()
-  }
-  function choose(value: string) {
-    generation.current++; setSelection(value); setCape(null); setYaw(155); setStatus('ready'); clearInputs()
   }
   async function upload(event: ChangeEvent<HTMLInputElement>, kind: TextureKind) {
     const file = event.target.files?.[0]
@@ -41,7 +38,7 @@ export function Cosmetics() {
     const id = ++generation.current
     // Clear previous custom output immediately: a failed/new load never masquerades as current.
     if (kind === 'skin') setSkin(null)
-    else { setCape(null); setSelection('none') }
+    else setCape(null)
     setStatus('loading')
     let timer: ReturnType<typeof setTimeout> | undefined
     try {
@@ -51,28 +48,36 @@ export function Cosmetics() {
       ])
       if (generation.current !== id) return
       if (kind === 'skin') setSkin(result)
-      else { setCape(result); setSelection('custom'); setYaw(155) }
+      else { setCape(result); setYaw(155) }
       setStatus('ready')
     } catch {
       if (generation.current === id) setStatus('error')
     } finally { clearTimeout(timer) }
   }
-  const activeCape = selection === 'custom' ? cape : selection === 'orbit' ? samples.orbit : selection === 'pulse' ? samples.pulse : null
   return <div className="cosmetics">
     <header className="cos-heading">
       <p className="chip chip--soft">{c.kicker}</p>
       <h1>{c.title}</h1>
       <p className="lead">{c.intro}</p>
     </header>
+    <section className="cos-types">
+      <h2 className="h2">{c.supported}</h2><p className="lead">{c.supportedLead}</p>
+      <div className="cos-type-buttons" role="group" aria-label={c.supported}>
+        {COSMETIC_TYPES.map(value => <button key={value} className="btn btn--ghost" aria-pressed={type === value} onClick={() => setType(value)}>{c[value]}</button>)}
+      </div>
+      <ClientCosmetics type={type} />
+    </section>
+    <details className="cos-local">
+      <summary>{c.local}</summary>
     <div className="cos-workbench">
       <section className="cos-stage-panel" aria-label={c.preview}>
-        <div className="cos-stage-top"><span className="chip chip--lime">{c.local}</span><span className="small muted">{skin ? c.uploaded : c.sample}</span></div>
+        <div className="cos-stage-top"><span className="chip chip--lime">{c.local}</span><span className="small muted">{skin ? c.uploaded : c.baseSkin}</span></div>
         <div className="cos-stage" data-testid="turntable"
           onPointerDown={e => { if (!e.isPrimary || e.button !== 0) return; drag.current = { x: e.clientX, yaw }; e.currentTarget.setPointerCapture(e.pointerId) }}
           onPointerMove={e => { if (drag.current) setYaw(Math.max(-180, Math.min(180, drag.current.yaw + (e.clientX - drag.current.x) * .8))) }}
           onPointerUp={() => { drag.current = null }} onPointerCancel={() => { drag.current = null }} onLostPointerCapture={() => { drag.current = null }}>
           <div className="cos-orbit" />
-          <CosmeticMannequin skin={skin ?? samples.skin} cape={activeCape} slim={slim} yaw={yaw} zoom={zoom} />
+          <CosmeticMannequin skin={skin ?? baseSkin} cape={cape} slim={slim} yaw={yaw} zoom={zoom} />
         </div>
         <p className="cos-hint small muted">{c.hint}</p>
         <div className="cos-sliders">
@@ -88,13 +93,8 @@ export function Cosmetics() {
       <aside className="cos-controls">
         <section className="cos-control-group">
           <h2 className="h3">{c.cape}</h2>
-          <div className="cos-swatches" role="group" aria-label={c.samples}>
-            {(['orbit', 'pulse', 'none'] as const).map(value => <button key={value} className="cos-swatch" aria-pressed={selection === value} onClick={() => choose(value)}>
-              <span className={`cos-swatch-art cos-swatch-art--${value}`} aria-hidden="true">{value === 'orbit' ? '☾' : value === 'pulse' ? 'ϟ' : '—'}</span>
-              {c[value]}
-            </button>)}
-          </div>
-          <p className="small muted">{selection === 'custom' ? c.uploaded : c.capeInfo}</p>
+          <p className="small muted">{cape ? c.uploaded : c.capeInfo}</p>
+          <button className="btn btn--ghost btn--small" disabled={!cape} onClick={() => { generation.current++; setCape(null); setStatus('ready') }}>{c.none}</button>
           <label className="cos-upload btn btn--ghost">{c.choose}<input ref={el => { inputs.current[0] = el }} aria-label={`${c.cape}: ${c.choose}`} type="file" accept="image/png" onChange={e => { void upload(e, 'cape') }} /></label>
           <p className="small muted">{c.capeSpec}</p>
         </section>
@@ -112,16 +112,7 @@ export function Cosmetics() {
       </aside>
     </div>
     <p className="cos-limit small muted">{c.limits}</p>
-    <section className="cos-types">
-      <h2 className="h2">{c.supported}</h2><p className="lead">{c.supportedLead}</p>
-      <div className="cos-type-buttons" role="group" aria-label={c.supported}>
-        {COSMETIC_TYPES.map(value => <button key={value} className="btn btn--ghost" aria-pressed={type === value} onClick={() => setType(value)}>{c[value]}</button>)}
-      </div>
-      <div className="cos-availability">
-        <span className="cos-type-index" aria-hidden="true">0{COSMETIC_TYPES.indexOf(type) + 1}</span>
-        <div><h3 className="h3">{c[type]}</h3><p>{type === 'CAPE' ? c.capeInfo : c.unavailable}</p>{type !== 'CAPE' && <p className="muted">{c.geometry}</p>}</div>
-      </div>
-    </section>
+    </details>
     <CosmeticsAccountPanel />
   </div>
 }

@@ -1,4 +1,4 @@
-# Web cosmetics: deliberately local fitting room
+# Web cosmetics: local fitting room and real client catalog
 
 `#/cosmetics` is a public, unauthenticated route. It includes an in-memory fitting room and a separate sign-in-gated equipment panel.
 The local mannequin never changes account state. A separate authenticated account
@@ -24,31 +24,31 @@ Read-only inspection at launcher `871070e` (2026-12-09), client `b543470` (2026-
 - The client stores chosen indices per type in local `cosmetics.json`. This is not an
   authenticated web inventory endpoint or evidence of ownership.
 
-No code, textures or third-party asset pack has been mirrored. Asset redistribution licenses
-were not verified. The two cape samples and abstract mannequin texture are generated original
-pixel art, explicitly not launcher catalog items. Do not add catalog thumbnails until their
-licenses and a safe versioned catalog contract have been established.
+Owner-authorized client models and exact bundled PNGs now have a separate static catalog.
+Explicit third-party credits and incomplete pairs are excluded. See
+[COSMETICS_CLIENT_ASSETS.md](COSMETICS_CLIENT_ASSETS.md) and the machine-readable audit.
+Demo/sample capes are removed. Optional local PNG upload starts with a neutral base mannequin and no cape.
 
 ## Supported MVP
 
 - CSS 3D cuboids with standard Minecraft base UV mapping, classic/slim arms.
 - Local 64×64 PNG skins, local 64×32 PNG standard capes, max 1 MiB.
 - Rotation by pointer/touch or native keyboard range, front/back presets, zoom, reset,
-  sample selection and no-cape state.
+  no-cape state.
 - Complete UA/EN/RU text; native buttons/ranges/file inputs with focus states.
 - Type browser preserves the five real client types. Wings/backpacks/pets/headwear report
   that geometry previews are unavailable, rather than showing made-up models.
-- No in-game parity claim: no overlay skin layers, animated textures, client geometry,
+- No in-game parity claim: no overlay skin layers, animated textures,
   cape physics, emotes or skin service/account synchronization.
 
 ## Security and lifecycle
 
-There is no URL field or remote texture fetch. Files require PNG MIME plus signature,
+There is no URL field. Client catalog assets load only from the site’s own pinned static paths. Files require PNG MIME plus signature,
 exact dimensions and structurally bounded chunks before image decoding. APNG, SVG, invalid
 sizes, extra trailing payloads and over-limit files are rejected. The browser decoder validates
 the raster; only a new canvas-encoded data URL reaches CSS, never raw user input.
 
-Bitmaps close in `finally`. No object URLs or WebGL resources are created. Ten-second load
+Local-upload bitmaps close in `finally`; local uploads do not create WebGL resources.\nThe independent client catalog disposes its own WebGL renderer, context, geometry, material,\ntexture and observer on replacement, error or unmount. Ten-second load
 timeout and generation invalidation prevent pending/old decodes from overwriting reset,
 newer choices or an unmounted page. Old custom output is removed when replacement begins.
 Nothing is persisted; reloading clears local textures.
@@ -58,18 +58,23 @@ Nothing is persisted; reloading clears local textures.
 `pnpm vitest run src/lib/cosmetics.test.ts` exercises the file trust boundary and translations.
 `pnpm lint && pnpm typecheck && pnpm test && pnpm build` checks the whole frontend.
 
-`scripts/browser_cosmetics.py` uses Playwright and blocks all external requests. Serve a
-`VITE_MOCK=1` head build on `127.0.0.1:4173/lunarix-site/`, and a base build on port 4174
-with the same base path, then run:
+`scripts/browser_client_cosmetics.py` (also available through the legacy
+`scripts/browser_cosmetics.py` entrypoint) uses Playwright + Pillow with all
+external requests blocked before first navigation. Serve a `VITE_MOCK=1` head
+build on `127.0.0.1:4173/lunarix-site/` and merged-main base on4174, then run:
 
 ```
-uv run --with playwright python scripts/browser_cosmetics.py
+uv run --with playwright --with pillow python scripts/browser_client_cosmetics.py
 ```
 
-It captures real desktop/mobile before/after screenshots and browser video, and checks
-navigation, rotation, mouse drag, real touch events, keyboard, zoom, samples, arm model,
-both uploads, malicious input, loading/reset race, unavailable types, language parity,
-focus return, overflow and absence of writes/console errors.
+It captures desktop/mobile before/after and video, checks all51 textured client
+items, rotation/reset, replacement/disposal, load/unmount races, malformed geometry,
+texture error/timeout, WebGL fallback, no demo capes, local PNG upload and rejection,
+account gate, all4 app tabs × UA/EN/RU ×320/390/768, overflow and no backend writes.
+`scripts/browser_pending_tabs.py` additionally uses a normal Supabase-adapter build
+with **fixture-only** URL/key on4175 and synthetic HTTP responses; no request is
+forwarded to a backend. It verifies missing RPC states for all4 authenticated tabs.
+See [BACKEND_READINESS.md](BACKEND_READINESS.md) for exact remaining approval scope.
 
-No real account, Safari/Firefox or live deployment was tested. This PR is for exact approval;
-it must not trigger a production migration or identity grant.
+No real account, Safari/Firefox or live deployment was tested for this change.
+This PR is for exact approval; no production migration or identity grant is included.

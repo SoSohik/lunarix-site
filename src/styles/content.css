@@ -48,3 +48,10 @@
   .content__head .h2 { font-size: 28px; line-height: 1.15; overflow-wrap: anywhere; }
   .content__sectionTitle { flex-wrap: wrap; }
 }
+/* 320px phones: 1fr's automatic minimum was wider than the available panel. */
+.content__workspace > *, .content__remote > * { min-width: 0; }
+@media (max-width: 900px) { .content__workspace { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) {
+  .content__remote, .content__catalogGrid, .content__target { grid-template-columns: minmax(0, 1fr); }
+  .content .btn { max-width: 100%; white-space: normal; height: auto; min-height: 44px; padding-top: 12px; padding-bottom: 12px; line-height: 1.3; }
+}
