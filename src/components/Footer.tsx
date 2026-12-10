@@ -1,5 +1,5 @@
 import { useI18n } from '../i18n/context'
-import { RELEASES_URL } from '../lib/config'
+import { RELEASES_URL } from '../lib/launcher'
 import { Wordmark } from './Logo'
 
 export function Footer() {

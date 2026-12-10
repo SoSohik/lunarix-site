@@ -6,7 +6,6 @@ import { planName } from '../lib/planName'
 import { AccountPanel } from '../components/AccountPanel'
 import { Avatar } from '../components/Avatar'
 import { BanScreen } from '../components/BanScreen'
-import { Icon } from '../components/Icon'
 import { ProfileEditor } from '../components/ProfileEditor'
 import { SecurityPanel } from '../components/SecurityPanel'
 import { Toast } from '../components/Toast'
@@ -14,7 +13,7 @@ import { TwoFactorGate } from '../components/TwoFactorGate'
 import { useI18n } from '../i18n/context'
 import { backend } from '../lib/api'
 import type { Ban, Profile, SubscriptionStatus, TwoFactorState } from '../lib/api/types'
-import { LAUNCHER_URL } from '../lib/config'
+import { LauncherDownload } from '../components/LauncherDownload'
 import { shownName } from '../lib/profile'
 import { formatPrice, normalizeKey, redeemMessage, statusKind, type RedeemMessage } from '../lib/subscription'
 import { useCheckout } from '../lib/useCheckout'
@@ -115,7 +114,7 @@ export function Cabinet() {
           <p className="status__hint">{loadErr ? t('cab.err.generic') : hint}</p>
           {sub?.plan && kind !== 'none' && <p className="status__plan">{t('cab.plan', { plan: planName(t, sub.plan) })}</p>}
           <div className="status__actions">
-            <a className="btn btn--big" href={LAUNCHER_URL}><Icon name="download" />{t('cab.download')}</a>
+            <LauncherDownload className="btn btn--big" />
           </div>
         </motion.div>
 

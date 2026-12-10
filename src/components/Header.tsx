@@ -4,7 +4,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { useAuth } from '../auth/context'
 import { useI18n } from '../i18n/context'
 import { backend } from '../lib/api'
-import { LAUNCHER_URL } from '../lib/config'
+import { LauncherDownload } from './LauncherDownload'
 import { Drawer } from './Drawer'
 import { Icon, type IconName } from './Icon'
 import { LangSwitch } from './LangSwitch'
@@ -67,7 +67,7 @@ export function Header() {
         <motion.div className="drawer__foot" custom={items.length} variants={drawerItem} initial="hidden" animate="show">
           <span className="drawer__label">{t('lang.label')}</span>
           <LangSwitch />
-          <a className="btn btn--big drawer__cta" href={LAUNCHER_URL}><Icon name="download" />{t('hero.download')}</a>
+          <LauncherDownload className="btn btn--big drawer__cta" />
         </motion.div>
       </Drawer>
     </header>
