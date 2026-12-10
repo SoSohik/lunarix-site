@@ -4,7 +4,7 @@ import { useAuth } from '../auth/context'
 import { useI18n } from '../i18n/context'
 import { chatCopy } from '../i18n/chat'
 import { backend } from '../lib/api'
-import { chatError, validChatText, type ChatError, type ChatMessage } from '../lib/api/chat'
+import { CHAT_MAX, chatError, validChatText, type ChatError, type ChatMessage } from '../lib/api/chat'
 import './chat.css'
 
 export function Chat() {
@@ -15,6 +15,7 @@ export function Chat() {
     {!ready ? <p>{c.loading}</p> : !user ? <Link className="btn" to="/auth">{c.login}</Link> : <ChatRoom key={user.id} />}
   </section>
 }
+const canSend = (s: string) => validChatText(s) && [...s.trim()].length <= CHAT_MAX
 function ChatRoom() {
   const { lang } = useI18n(), c = chatCopy[lang]
   const [rows, setRows] = useState<ChatMessage[]>([])
@@ -40,7 +41,7 @@ function ChatRoom() {
   }, [])
   const send = async (event: FormEvent) => {
     event.preventDefault()
-    if (sending.current || !validChatText(draft)) return
+    if (sending.current || !canSend(draft)) return
     sending.current = true; setBusy(true); setError(null)
     const body = draft.trim()
     if (attempt.current?.body !== body) attempt.current = { body, nonce: crypto.randomUUID() }
@@ -60,8 +61,8 @@ function ChatRoom() {
     {loaded && !error && !rows.length && <p className="muted">{c.empty}</p>}
     <form onSubmit={send} className="chat-compose">
       <label htmlFor="chat-message">{c.label}</label>
-      <textarea id="chat-message" value={draft} onChange={e => setDraft(e.target.value)} maxLength={1000} rows={3} disabled={busy || error === 'backend_pending'} aria-describedby="chat-count" />
-      <div className="chat-toolbar"><span id="chat-count" className="muted small">{[...draft.trim()].length}/500</span><button className="btn" disabled={busy || error === 'backend_pending' || !validChatText(draft)}>{busy ? c.loading : c.send}</button></div>
+      <textarea id="chat-message" value={draft} onChange={e => setDraft(e.target.value)} maxLength={CHAT_MAX * 2} rows={3} disabled={busy || error === 'backend_pending'} aria-describedby="chat-count" />
+      <div className="chat-toolbar"><span id="chat-count" className="muted small">{[...draft.trim()].length}/{CHAT_MAX}</span><button className="btn" disabled={busy || error === 'backend_pending' || !canSend(draft)}>{busy ? c.loading : c.send}</button></div>
       {uncertain && <p role="status" className="muted small">{c.retry}</p>}
     </form>
   </div>

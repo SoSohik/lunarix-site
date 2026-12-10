@@ -1,5 +1,4 @@
 import type { ChatBackend } from './chat'
-import type { ContentBackend } from './content'
 import type { CosmeticsBackend } from './cosmetics'
 import type { SocialBackend } from './social'
 
@@ -64,7 +63,7 @@ export type AuthResult =
  * Everything the site needs from the backend. Identity (signIn/signUp/session)
  * sits behind this one interface so a different login model is a small swap.
  */
-export interface Backend extends SocialBackend, ChatBackend, ContentBackend, CosmeticsBackend {
+export interface Backend extends SocialBackend, ChatBackend, CosmeticsBackend {
   mock: boolean
   getUser(): Promise<User | null>
   onAuthChange(cb: (user: User | null) => void): () => void

@@ -1,8 +1,7 @@
-import { createSupabaseChat } from './chat'
-import { createSupabaseContent } from './content'
+import { createLauncherChat } from './chat'
 import { createClient, type User as SbUser } from '@supabase/supabase-js'
-import { createSupabaseCosmetics } from './cosmetics'
-import { createSupabaseSocial } from './social'
+import { createLauncherCosmetics } from './cosmetics'
+import { createLauncherSocial, createSupabaseSocial } from './social'
 import type { AuthResult, Backend, Ban, CodeError, CodeResult, EmailResult, PasswordResult, Plan, Profile, SubscriptionStatus, User, UsernameResult } from './types'
 
 const toUser = (u: SbUser | null | undefined): User | null =>
@@ -43,6 +42,21 @@ export function createSupabaseBackend(url: string, anonKey: string, siteUrl: str
       ? `${sb.storage.from(AVATARS).getPublicUrl(r.avatar_path).data.publicUrl}?v=${encodeURIComponent(r.updated_at ?? '')}`
       : null,
   })
+  // Released launcher/game builds use the public anon role on friend_requests and cloud_configs.
+  // This second client sends exactly that (no user JWT), so the site reads and writes the same rows.
+  const launcherDb = createClient(url, anonKey, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'lunarix-launcher-shared' } })
+  /** The signed-in account's community name: its profile handle, else the signup name the launcher shows. */
+  const myName = async () => {
+    const { data } = await sb.auth.getSession()
+    const user = data.session?.user
+    if (!user) throw new Error('not_authenticated')
+    const { data: profile } = await sb.rpc('my_profile')
+    const handle = (profile as { username?: unknown } | null)?.username
+    if (typeof handle === 'string' && handle.trim()) return handle.trim()
+    const meta = user.user_metadata?.username
+    return typeof meta === 'string' ? meta.trim() : ''
+  }
+  const avatarUrl = (path: string) => sb.storage.from('avatars').getPublicUrl(path).data.publicUrl
   const uid = async () => {
     const { data } = await sb.auth.getSession()
     const id = data.session?.user.id
@@ -57,10 +71,9 @@ export function createSupabaseBackend(url: string, anonKey: string, siteUrl: str
     return view(data as ProfileRow)
   }
   return {
-    ...createSupabaseSocial(sb),
-    ...createSupabaseChat(sb),
-    ...createSupabaseContent(sb),
-    ...createSupabaseCosmetics(sb),
+    ...createSupabaseSocial(sb, createLauncherSocial(launcherDb, myName, avatarUrl)),
+    ...createLauncherChat(launcherDb, myName),
+    ...createLauncherCosmetics(launcherDb, myName),
     mock: false,
     async getUser() { const { data } = await sb.auth.getSession(); return toUser(data.session?.user) },
     onAuthChange(cb) {

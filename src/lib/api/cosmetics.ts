@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
+import { CLIENT_COSMETICS } from '../../data/clientCosmetics'
 import { COSMETIC_TYPES, type CosmeticType } from '../cosmetics'
 
 export interface OwnedCosmetic {
@@ -46,5 +47,83 @@ export function createSupabaseCosmetics(sb: SupabaseClient): CosmeticsBackend {
   return {
     cosmeticsOverview: ownerId => call(ownerId, 'overview'),
     equipCosmetic: (ownerId, type, item, revision) => call(ownerId, item === null ? 'unequip' : 'equip', type, item, revision),
+  }
+}
+
+/** The game's cosmetics.json shape: worn client index per type, e.g. {"CAPE":3,"HAT":12}. */
+export type GameLoadout = Partial<Record<CosmeticType, number>>
+export const LOADOUT_NAME = 'cosmetic_loadout'
+export const loadoutRowId = (username: string) => `COSMETICS_${username.toUpperCase()}`
+export const clientItemId = (index: number) => `client-${index}`
+export function gameLoadout(value: unknown): GameLoadout {
+  const out: GameLoadout = {}
+  if (!record(value)) return out
+  for (const type of COSMETIC_TYPES) {
+    const index = value[type]
+    // The game also has items the site catalog does not preview; keep them worn untouched.
+    if (Number.isInteger(index) && Number(index) >= 0 && Number(index) < 256
+      && !CLIENT_COSMETICS.some(c => c.index === index && c.type !== type)
+      && !Object.values(out).includes(index as number)) out[type] = index as number
+  }
+  return out
+}
+/** Every client cosmetic is free in the game, so the account may wear any of them. */
+export function toLoadout(worn: GameLoadout, revision: number): CosmeticLoadout {
+  const owned = CLIENT_COSMETICS.map(c => ({ id: clientItemId(c.index), type: c.type, name: c.name.replaceAll('_', ' '), client_index: c.index, catalog_version: 'client' }))
+  for (const type of COSMETIC_TYPES) {
+    const index = worn[type]
+    if (index !== undefined && !owned.some(o => o.client_index === index)) owned.push({ id: clientItemId(index), type, name: `#${index}`, client_index: index, catalog_version: 'client' })
+  }
+  const equipped = COSMETIC_TYPES.filter(t => worn[t] !== undefined).map(t => ({ type: t, item_id: clientItemId(worn[t]!) }))
+  return parseLoadout({ contract_version: 1, revision, owned, equipped })
+}
+/**
+ * Shared with the launcher: one cloud_configs row per player,
+ * id COSMETICS_<UPPER(username)>, name cosmetic_loadout, content = cosmetics.json + updated_at.
+ * The launcher writes it into the game's cosmetics.json before launch. Until a loadout is
+ * saved, the game's own last broadcast (player_status) shows what the player wears now.
+ */
+export function createLauncherCosmetics(db: SupabaseClient, me: () => Promise<string>): CosmeticsBackend {
+  const actor = async () => {
+    const name = (await me()).trim()
+    if (!/^[A-Za-z0-9_]{2,32}$/.test(name)) throw new Error('invalid_selection')
+    return name
+  }
+  const read = async (name: string) => {
+    const { data, error } = await db.from('cloud_configs').select('id,content')
+      .in('id', [loadoutRowId(name), `STATUS_${name.toUpperCase()}`])
+    if (error || !Array.isArray(data)) throw new Error('generic')
+    const saved = data.find(r => r.id === loadoutRowId(name))
+    if (saved && record(saved.content)) {
+      const revision = Number(saved.content.updated_at)
+      return { worn: gameLoadout(saved.content), revision: Number.isSafeInteger(revision) && revision > 0 ? revision : 1 }
+    }
+    const status = data.find(r => r.id !== loadoutRowId(name))
+    return { worn: gameLoadout(record(status?.content) ? status.content.cosmetics : null), revision: 0 }
+  }
+  return {
+    async cosmeticsOverview() {
+      const { worn, revision } = await read(await actor())
+      return toLoadout(worn, revision)
+    },
+    async equipCosmetic(_ownerId, type, itemId, revision) {
+      const name = await actor()
+      const current = await read(name)
+      if (current.revision !== revision) throw new Error('stale_revision')
+      const worn = { ...current.worn }
+      if (itemId === null) delete worn[type]
+      else {
+        const item = CLIENT_COSMETICS.find(c => clientItemId(c.index) === itemId)
+        if (!item || item.type !== type) throw new Error('invalid_selection')
+        worn[type] = item.index
+      }
+      const next = Math.max(Math.floor(Date.now() / 1000), current.revision + 1)
+      const { error } = await db.from('cloud_configs').upsert({
+        id: loadoutRowId(name), name: LOADOUT_NAME, author: name, description: LOADOUT_NAME, downloads: 0,
+        content: { ...worn, updated_at: next },
+      }, { onConflict: 'id' })
+      if (error) throw new Error('generic')
+      return toLoadout(worn, next)
+    },
   }
 }

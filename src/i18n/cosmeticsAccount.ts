@@ -1,10 +1,10 @@
 import type { Lang } from './dict'
 const en = {
-  title: 'Account equipment', hint: 'Choose only items your signed-in account owns. Local PNGs and public catalog previews cannot be equipped.',
-  login: 'Log in to view your collection', refresh: 'Refresh collection', loading: 'Loading account collection…',
+  title: 'Equipped on your account', hint: 'Pick a cosmetic in the catalog above and press Equip. One item per slot.', nothing: 'Nothing equipped', loginToEquip: 'Log in to equip cosmetics on your account.',
+  login: 'Log in to view your collection', refresh: 'Refresh', loading: 'Loading account collection…',
   empty: 'No owned items are available for this account. Nothing has been granted or purchased.',
-  equipped: 'Equipped', equip: 'Equip', unequip: 'Unequip', saved: 'Saved to your account. This does not yet change the running game.',
-  sync: 'In-game sync is not connected yet. The current client reads a local cosmetics.json file, not this account loadout.',
+  equipped: 'Equipped', equip: 'Equip', unequip: 'Unequip', saved: 'Saved. The launcher applies it to the game on the next launch.',
+  sync: 'Saved on the Lunarix server under your username, the same server the launcher uses. Until you save, this shows what the game last reported.',
   noPreview: 'Item preview unavailable here; view its geometry in the client.',
   demo: 'Demo: no real account equipment is read or saved.',
   backend_pending: 'Account equipment is waiting for the reviewed server contract. No account changes were made.',
@@ -12,16 +12,16 @@ const en = {
   session_changed: 'The signed-in account changed. Refresh its collection before saving.',
   not_owned: 'This item is no longer available to your account. Refresh your collection.',
   stale_revision: 'Your equipment changed on another device. Refresh before choosing again.',
-  invalid_selection: 'This selection is not available. Refresh your collection.',
+  invalid_selection: 'Pick a username in your profile first, then refresh.',
   generic: 'Could not confirm the account state. A save may have reached the server; refresh before trying again.',
 }
 type Copy = Record<keyof typeof en, string>
 const ua: Copy = {
-  title: 'Косметика акаунта', hint: 'Вибирай лише речі, які належать твоєму акаунту. Локальні PNG і публічні прев’ю каталогу вдягнути не можна.',
-  login: 'Увійти, щоб побачити колекцію', refresh: 'Оновити колекцію', loading: 'Завантажуємо колекцію акаунта…',
+  title: 'Вдягнено на акаунті', hint: 'Вибери косметику в каталозі вище й натисни «Вдягнути». Одна річ на кожен слот.', nothing: 'Нічого не вдягнено', loginToEquip: 'Увійди, щоб вдягати косметику на свій акаунт.',
+  login: 'Увійти, щоб побачити колекцію', refresh: 'Оновити', loading: 'Завантажуємо колекцію акаунта…',
   empty: 'Для цього акаунта немає доступних власних речей. Нічого не видано й не придбано.',
-  equipped: 'Вдягнено', equip: 'Вдягнути', unequip: 'Зняти', saved: 'Збережено в акаунті. Це поки не змінює запущену гру.',
-  sync: 'Синхронізація з грою поки не підключена. Поточний клієнт читає локальний cosmetics.json, а не цей вибір акаунта.',
+  equipped: 'Вдягнено', equip: 'Вдягнути', unequip: 'Зняти', saved: 'Збережено. Лаунчер застосує це в грі під час наступного запуску.',
+  sync: 'Зберігається на сервері Lunarix під твоїм нікнеймом — тому самому, що й у лаунчера. Доки не збережеш, тут видно те, що гра передала востаннє.',
   noPreview: 'Прев’ю речі тут недоступне; її геометрію дивись у клієнті.',
   demo: 'Демо: справжню косметику акаунта не читаємо й не зберігаємо.',
   backend_pending: 'Косметика акаунта очікує перевіреного серверного контракту. Акаунт не змінено.',
@@ -29,15 +29,15 @@ const ua: Copy = {
   session_changed: 'Акаунт змінився. Онови його колекцію перед збереженням.',
   not_owned: 'Ця річ більше недоступна твоєму акаунту. Онови колекцію.',
   stale_revision: 'Косметику змінено на іншому пристрої. Онови колекцію перед новим вибором.',
-  invalid_selection: 'Цей вибір недоступний. Онови колекцію.',
+  invalid_selection: 'Спершу вибери нікнейм у профілі кабінету, потім онови.',
   generic: 'Не вдалося підтвердити стан акаунта. Збереження могло дійти до сервера; онови колекцію перед повтором.',
 }
 const ru: Copy = {
-  title: 'Косметика аккаунта', hint: 'Выбирай только вещи своего аккаунта. Локальные PNG и публичные превью каталога надеть нельзя.',
-  login: 'Войти, чтобы увидеть коллекцию', refresh: 'Обновить коллекцию', loading: 'Загружаем коллекцию аккаунта…',
+  title: 'Надето на аккаунте', hint: 'Выбери косметику в каталоге выше и нажми «Надеть». Одна вещь на каждый слот.', nothing: 'Ничего не надето', loginToEquip: 'Войди, чтобы надевать косметику на свой аккаунт.',
+  login: 'Войти, чтобы увидеть коллекцию', refresh: 'Обновить', loading: 'Загружаем коллекцию аккаунта…',
   empty: 'Для этого аккаунта нет доступных собственных вещей. Ничего не выдано и не куплено.',
-  equipped: 'Надето', equip: 'Надеть', unequip: 'Снять', saved: 'Сохранено в аккаунте. Это пока не меняет запущенную игру.',
-  sync: 'Синхронизация с игрой пока не подключена. Текущий клиент читает локальный cosmetics.json, а не этот выбор аккаунта.',
+  equipped: 'Надето', equip: 'Надеть', unequip: 'Снять', saved: 'Сохранено. Лаунчер применит это в игре при следующем запуске.',
+  sync: 'Хранится на сервере Lunarix под твоим никнеймом — том же, что и у лаунчера. Пока не сохранишь, здесь видно то, что игра передала последним.',
   noPreview: 'Превью вещи здесь недоступно; её геометрию смотри в клиенте.',
   demo: 'Демо: настоящую косметику аккаунта не читаем и не сохраняем.',
   backend_pending: 'Косметика аккаунта ожидает проверенного серверного контракта. Аккаунт не изменён.',
@@ -45,7 +45,7 @@ const ru: Copy = {
   session_changed: 'Аккаунт изменился. Обнови его коллекцию перед сохранением.',
   not_owned: 'Эта вещь больше недоступна твоему аккаунту. Обнови коллекцию.',
   stale_revision: 'Косметика изменена на другом устройстве. Обнови коллекцию перед новым выбором.',
-  invalid_selection: 'Этот выбор недоступен. Обнови коллекцию.',
+  invalid_selection: 'Сначала выбери никнейм в профиле кабинета, потом обнови.',
   generic: 'Не удалось подтвердить состояние аккаунта. Сохранение могло дойти до сервера; обнови коллекцию перед повтором.',
 }
 export const ACCOUNT_COSMETICS_COPY: Record<Lang, Copy> = { en, ua, ru }

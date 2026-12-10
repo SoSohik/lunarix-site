@@ -1,5 +1,6 @@
 import { createMockChat } from './chat'
-import { createMockContent, type CloudConfig } from './content'
+import { clientItemId, gameLoadout, toLoadout, type GameLoadout } from './cosmetics'
+import { CLIENT_COSMETICS } from '../../data/clientCosmetics'
 import { daysLeft } from '../subscription'
 import { validEmail, validUsername } from '../profile'
 import { createMockSocial, type MockSocialState } from './mockSocial'
@@ -24,7 +25,7 @@ export const DEMO_CODE = '123456'
 interface MockSub { plan: string; expires_at: string | null }
 interface MockProfile { username: string | null; display_name: string | null; bio: string; avatar: string | null; v: number }
 interface MockState {
-  content?: Record<string, CloudConfig[]>
+  cosmetics?: Record<string, { worn: GameLoadout; revision: number }>
   social?: MockSocialState
   users: MockUser[]
   session: string | null
@@ -77,15 +78,6 @@ export function createMockBackend(store: Store = browserStore, now: () => Date =
   }
 
   return {
-    ...createMockContent({
-      authorize: () => {
-        const s = load(), { u } = me(s)
-        if ((u.totp || u.email2fa) && !s.mfaOk) throw new Error('second_factor_required')
-        return u.id
-      },
-      read: () => { const s = load(); return s.content?.[me(s).u.id] ?? [] },
-      write: (configs) => { const s = load(), { u } = me(s); s.content ??= {}; s.content[u.id] = configs; save(s) },
-    }),
     ...createMockSocial({
       authorize: () => {
         const s = load(), { u, p } = me(s)
@@ -106,9 +98,24 @@ export function createMockBackend(store: Store = browserStore, now: () => Date =
       if (!name) throw new Error('profile_required')
       return { id: u.id, username: name }
     }),
-    // Preview demo never invents real ownership or pretends to save account equipment.
-    async cosmeticsOverview() { throw new Error('backend_pending') },
-    async equipCosmetic() { throw new Error('backend_pending') },
+    // Demo loadout in this browser only, same rules as the launcher-shared store.
+    async cosmeticsOverview() {
+      const s = load(), { u } = me(s), row = s.cosmetics?.[u.id] ?? { worn: {}, revision: 0 }
+      return toLoadout(gameLoadout(row.worn), row.revision)
+    },
+    async equipCosmetic(_owner, type, itemId, revision) {
+      const s = load(), { u } = me(s), row = s.cosmetics?.[u.id] ?? { worn: {}, revision: 0 }
+      if (row.revision !== revision) throw new Error('stale_revision')
+      const worn = { ...gameLoadout(row.worn) }
+      if (itemId === null) delete worn[type]
+      else {
+        const item = CLIENT_COSMETICS.find((c) => clientItemId(c.index) === itemId && c.type === type)
+        if (!item) throw new Error('invalid_selection')
+        worn[type] = item.index
+      }
+      s.cosmetics ??= {}; s.cosmetics[u.id] = { worn, revision: revision + 1 }; save(s)
+      return toLoadout(worn, revision + 1)
+    },
     mock: true,
     async getUser() { return pub(current(load())) },
     onAuthChange(cb) { listeners.add(cb); return () => { listeners.delete(cb) } },

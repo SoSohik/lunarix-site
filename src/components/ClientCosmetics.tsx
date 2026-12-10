@@ -4,9 +4,11 @@ import { useI18n } from '../i18n/context'
 import { CLIENT_COSMETICS_COPY } from '../i18n/clientCosmetics'
 import { clientAssetUrl, parseClientGeometry, type ClientCosmetic } from '../lib/clientCosmetics'
 import type { CosmeticType } from '../lib/cosmetics'
+import { ACCOUNT_COSMETICS_COPY } from '../i18n/cosmeticsAccount'
+import type { LoadoutState } from '../lib/useLoadout'
 
-/** Static local catalog only; never an inventory, download queue or equip action. */
-export function ClientCosmetics({ type }: { type: CosmeticType }) {
+/** The game's own cosmetics; the signed-in account can wear any of them. */
+export function ClientCosmetics({ type, loadout }: { type: CosmeticType; loadout?: LoadoutState }) {
   const { lang } = useI18n(), c = CLIENT_COSMETICS_COPY[lang]
   const items = CLIENT_COSMETICS.filter(item => item.type === type)
   const [selected, setSelected] = useState<number | null>(null)
@@ -17,11 +19,24 @@ export function ClientCosmetics({ type }: { type: CosmeticType }) {
     {!item ? <p className="cos-availability" role="status">{c.empty}</p> : <>
       <label className="client-cosmetics__select">{c.choose}
         <select value={item.index} onChange={e => setSelected(Number(e.target.value))}>
-          {items.map(item => <option key={item.index} value={item.index}>{item.name.replaceAll('_', ' ')} · #{item.index}</option>)}
+          {items.map(item => <option key={item.index} value={item.index}>{loadout?.worn(item.type) === item.index ? '✓ ' : ''}{item.name.replaceAll('_', ' ')} · #{item.index}</option>)}
         </select>
       </label>
+      {loadout && <EquipBar item={item} loadout={loadout} />}
       <ItemViewer key={item.index} item={item} />
     </>}
+  </div>
+}
+function EquipBar({ item, loadout }: { item: ClientCosmetic; loadout: LoadoutState }) {
+  const { lang } = useI18n(), c = ACCOUNT_COSMETICS_COPY[lang]
+  if (!loadout.signedIn) return <p className="small muted">{c.loginToEquip}</p>
+  const worn = loadout.worn(item.type) === item.index
+  return <div className="client-cosmetics__equip">
+    {worn && <span className="chip chip--lime">{c.equipped}</span>}
+    <button type="button" className={`btn btn--small${worn ? ' btn--ghost' : ''}`} disabled={loadout.busy || !loadout.data}
+      aria-label={`${worn ? c.unequip : c.equip}: ${item.name}`}
+      onClick={() => loadout.equip(item.type, worn ? null : item.index)}>{worn ? c.unequip : c.equip}</button>
+    {loadout.error && <span className="msg msg--err small" role="alert">{c[loadout.error]}</span>}
   </div>
 }
 function ItemViewer({ item }: { item: ClientCosmetic }) {
