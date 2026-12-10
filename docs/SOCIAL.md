@@ -4,6 +4,11 @@
 ship a truthful "waiting for a secure server connection" state independently.
 Real social actions require the coordinated backend + launcher work below.
 
+The exact launcher follow-up (files, command mapping, JWT rotation/retry rules,
+UI changes, test matrix and staged rollout) is specified in
+[`LAUNCHER_SOCIAL_ADAPTER.md`](LAUNCHER_SOCIAL_ADAPTER.md). It is not implemented
+or tested launcher code and does not touch the updater.
+
 ## Source inspected
 
 Website `main` at `32d64c5` after Candy Orbit merge #3 (2026-12-10).

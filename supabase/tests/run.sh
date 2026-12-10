@@ -23,7 +23,7 @@ cleanup() {
   rm -rf "$scratch"
 }
 trap cleanup EXIT
-"${as_pg[@]}" "$PG_BIN/initdb" -D "$scratch/data" --no-locale -E UTF8 --auth=trust >/dev/null
+"${as_pg[@]}" "$PG_BIN/initdb" -D "$scratch/data" --username=postgres --no-locale -E UTF8 --auth=trust >/dev/null
 mkdir "$scratch/socket"
 if [ "$(id -u)" = 0 ]; then chown postgres:postgres "$scratch/socket"; fi
 "${as_pg[@]}" "$PG_BIN/pg_ctl" -D "$scratch/data" \

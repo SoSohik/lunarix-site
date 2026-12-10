@@ -42,7 +42,8 @@ async def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "after"
     async with async_playwright() as p:
         browser = await p.chromium.launch()
-        context = await browser.new_context(viewport={"width": 1280, "height": 960}, device_scale_factor=2, reduced_motion="reduce")
+        video = {"record_video_dir": str(OUT / "video"), "record_video_size": {"width": 1280, "height": 960}} if mode == "after" else {}
+        context = await browser.new_context(viewport={"width": 1280, "height": 960}, device_scale_factor=2, reduced_motion="reduce", **video)
         # Local assets only. A regression cannot reach production.
         await context.route("**/*", lambda r: r.continue_() if r.request.url.startswith(ORIGIN) else r.abort())
         page = await context.new_page()
