@@ -4,6 +4,7 @@ import { Navigate } from 'react-router-dom'
 import { useAuth } from '../auth/context'
 import { planName } from '../lib/planName'
 import { AccountPanel } from '../components/AccountPanel'
+import { FriendsPanel } from '../components/FriendsPanel'
 import { Avatar } from '../components/Avatar'
 import { BanScreen } from '../components/BanScreen'
 import { Icon } from '../components/Icon'
@@ -105,6 +106,7 @@ export function Cabinet() {
         <button type="button" className="btn btn--ghost btn--small cabhead__logout" onClick={() => backend.signOut()}>{t('cab.logout')}</button>
       </motion.div>
       <div className="cabinet__grid">
+        <FriendsPanel key={user.id} />
         <motion.div className={`status status--${kind}`} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
           <span className="status__label">{t('cab.status')}</span>
           {sub || loadErr ? (

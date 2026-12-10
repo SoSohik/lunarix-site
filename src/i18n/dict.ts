@@ -1,7 +1,10 @@
+import { socialMessages } from './social'
+
 export const LANGS = ['ua', 'en', 'ru'] as const
 export type Lang = (typeof LANGS)[number]
 
 const ua = {
+  ...socialMessages.ua,
   'nav.features': 'Можливості',
   'nav.pricing': 'Тарифи',
   'nav.cabinet': 'Кабінет',
@@ -190,6 +193,7 @@ export type Key = keyof typeof ua
 export type Dict = Record<Key, string>
 
 const en: Dict = {
+  ...socialMessages.en,
   'nav.features': 'Features',
   'nav.pricing': 'Pricing',
   'nav.cabinet': 'Account',
@@ -375,6 +379,7 @@ const en: Dict = {
 }
 
 const ru: Dict = {
+  ...socialMessages.ru,
   'nav.features': 'Возможности',
   'nav.pricing': 'Тарифы',
   'nav.cabinet': 'Кабинет',

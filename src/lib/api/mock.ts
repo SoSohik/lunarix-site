@@ -1,5 +1,6 @@
 import { daysLeft } from '../subscription'
 import { validEmail, validUsername } from '../profile'
+import { createMockSocial, type MockSocialState } from './mockSocial'
 import type { AuthResult, Backend, Plan, Profile, SubscriptionStatus, User } from './types'
 
 /**
@@ -21,6 +22,7 @@ export const DEMO_CODE = '123456'
 interface MockSub { plan: string; expires_at: string | null }
 interface MockProfile { username: string | null; display_name: string | null; bio: string; avatar: string | null; v: number }
 interface MockState {
+  social?: MockSocialState
   users: MockUser[]
   session: string | null
   subs: Record<string, MockSub>
@@ -72,6 +74,18 @@ export function createMockBackend(store: Store = browserStore, now: () => Date =
   }
 
   return {
+    ...createMockSocial({
+      authorize: () => {
+        const s = load(), { u, p } = me(s)
+        if ((u.totp || u.email2fa) && !s.mfaOk) throw new Error('second_factor_required')
+        return p.username ?? ''
+      },
+      players: () => Object.values(load().profiles).filter((p) => !!p.username).map((p) => ({
+        username: p.username!, display_name: p.display_name, bio: p.bio, avatar_url: p.avatar,
+      })),
+      read: () => load().social ?? { requests: [], sequence: 0 },
+      write: (social) => { const s = load(); s.social = social; save(s) },
+    }),
     mock: true,
     async getUser() { return pub(current(load())) },
     onAuthChange(cb) { listeners.add(cb); return () => { listeners.delete(cb) } },

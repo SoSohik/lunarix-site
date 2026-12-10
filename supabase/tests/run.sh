@@ -11,6 +11,7 @@ fi
 cmp supabase/migrations/20261208220000_subscriptions.sql supabase/apply_live.sql
 cmp supabase/migrations/20261209120000_profiles.sql supabase/apply_live_profiles.sql
 cmp supabase/migrations/20261209130000_auth_2fa.sql supabase/apply_live_auth_2fa.sql
+cmp supabase/migrations/20261210120000_site_social.sql supabase/apply_live_social.sql
 scratch="$(mktemp -d)"
 as_pg=()
 if [ "$(id -u)" = 0 ]; then
@@ -37,4 +38,10 @@ psql -X -v ON_ERROR_STOP=1 -f supabase/migrations/20261209120000_profiles.sql
 psql -X -v ON_ERROR_STOP=1 -f supabase/tests/profiles.sql
 psql -X -v ON_ERROR_STOP=1 -f supabase/migrations/20261209130000_auth_2fa.sql
 psql -X -v ON_ERROR_STOP=1 -f supabase/tests/auth_2fa.sql
+psql -X -v ON_ERROR_STOP=1 -f supabase/tests/social_seed.sql
+psql -X -v ON_ERROR_STOP=1 -f supabase/migrations/20261210120000_site_social.sql
+# Reapply before assertions: bindings and legacy rows must survive.
+psql -X -v ON_ERROR_STOP=1 -f supabase/migrations/20261210120000_site_social.sql
+psql -X -v ON_ERROR_STOP=1 -f supabase/tests/social.sql
+bash supabase/tests/social_concurrency.sh
 echo 'PASS: migrations and apply_live*.sql match byte-for-byte; local PostgreSQL 17 only'

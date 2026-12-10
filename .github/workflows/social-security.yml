@@ -1,0 +1,20 @@
+name: Social security
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  sql:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install disposable PostgreSQL 17 tooling
+        run: |
+          sudo install -d /etc/apt/keyrings
+          curl -fsSL https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo tee /etc/apt/keyrings/postgresql.asc >/dev/null
+          . /etc/os-release
+          echo "deb [signed-by=/etc/apt/keyrings/postgresql.asc] https://apt.postgresql.org/pub/repos/apt ${VERSION_CODENAME}-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list
+          sudo apt-get update -qq
+          sudo apt-get install -y postgresql-17 ripgrep
+      - name: Run all migrations and access-control assertions locally only
+        run: PG_BIN=/usr/lib/postgresql/17/bin bash supabase/tests/run.sh
