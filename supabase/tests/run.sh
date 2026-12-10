@@ -47,4 +47,19 @@ bash supabase/tests/social_concurrency.sh
 psql -X -v ON_ERROR_STOP=1 -f supabase/review/site_chat.sql
 psql -X -v ON_ERROR_STOP=1 -f supabase/review/site_chat.sql
 psql -X -v ON_ERROR_STOP=1 -f supabase/tests/chat.sql
+psql -X -v ON_ERROR_STOP=1 -f supabase/review/content_sync.sql
+# Reapplication must preserve flags, owned configs and queue state.
+psql -X -v ON_ERROR_STOP=1 -f supabase/review/content_sync.sql
+psql -X -v ON_ERROR_STOP=1 -f supabase/tests/content.sql
+psql -X -v ON_ERROR_STOP=1 -f supabase/review/content_sync.sql
+psql -X -v ON_ERROR_STOP=1 <<'SQL'
+do $$ begin
+  if not (select enabled from lunarix_private.content_settings where singleton)
+    or (select count(*) from lunarix_private.content_configs) <> 50
+    or (select count(*) from lunarix_private.content_queue) <> 100
+    or not exists(select 1 from lunarix_private.content_queue where status='installed' and attempt=2)
+  then raise exception 'Content migration reapplication lost state'; end if;
+end $$;
+SQL
+bash supabase/tests/content_concurrency.sh
 echo 'PASS: migrations and apply_live*.sql match byte-for-byte; local PostgreSQL 17 only'

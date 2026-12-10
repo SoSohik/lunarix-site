@@ -46,3 +46,9 @@ All backend access goes through one interface, `Backend` in `src/lib/api/types.t
 `.github/workflows/pages.yml` is manual (`workflow_dispatch`). Enable Pages (Source: GitHub
 Actions), set repository variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`, then run it.
 In Supabase Auth settings add the site URL to the redirect allow-list for email confirmation.
+
+## Private content (review only)
+
+`#/content` provides browser-local loadout drafts, JSON import/export, private cloud configs,
+Modrinth mods/resource packs and a gated next-launch queue. See [the content contract](docs/CONTENT_SYNC.md).
+Backend SQL/Edge deployment and queue enablement require separate owner approval; no automatic cutover.
