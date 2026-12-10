@@ -1,4 +1,3 @@
-import { contentCopy } from '../i18n/content'
 import { motion } from 'framer-motion'
 import { useCallback, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
@@ -33,7 +32,6 @@ export function Header() {
     { to: '/#how', icon: 'steps', label: t('nav.how'), active: hash === '#how' },
     { to: '/cosmetics', icon: 'wand', label: COSMETICS_COPY[lang].nav, active: pathname === '/cosmetics' },
     { to: '/#pricing', icon: 'tag', label: t('nav.pricing'), active: hash === '#pricing' },
-    { to: '/content', icon: 'spark', label: contentCopy[lang].nav, active: pathname === '/content' },
     user
       ? { to: '/cabinet', icon: 'user', label: t('nav.cabinet'), active: pathname === '/cabinet' }
       : { to: '/auth', icon: 'user', label: t('nav.login'), active: pathname === '/auth' },
@@ -48,7 +46,6 @@ export function Header() {
           <Link to="/#features">{t('nav.features')}</Link>
           <Link to="/cosmetics">{COSMETICS_COPY[lang].nav}</Link>
           <Link to="/#pricing">{t('nav.pricing')}</Link>
-          <Link to="/content">{contentCopy[lang].nav}</Link>
         </nav>
         <div className="header__end">
           {backend.mock && <span className="demo" title={t('demo.hint')}>{t('demo.badge')}</span>}

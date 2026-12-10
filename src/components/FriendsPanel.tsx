@@ -5,6 +5,7 @@ import { relationship, socialError, type SocialErrorCode, type SocialOverview, t
 import { Avatar } from './Avatar'
 
 type Tab = 'friends' | 'requests' | 'search'
+const POLL_MS = 20_000
 
 /** Mounted only inside the cabinet after its login, ban and second-factor gates. */
 export function FriendsPanel() {
@@ -33,7 +34,14 @@ export function FriendsPanel() {
   useEffect(() => {
     mounted.current = true
     load().catch((e) => { if (mounted.current) setError(socialError(e)) }).finally(() => { if (mounted.current) setLoading(false) })
-    return () => { mounted.current = false }
+    // Live list: pick up requests sent or accepted in the launcher without a manual refresh.
+    const timer = window.setInterval(() => {
+      if (document.visibilityState !== 'visible' || lock.current) return
+      lock.current = true
+      load().then(() => { if (mounted.current) setError(null) }).catch((e) => { if (mounted.current) setError(socialError(e)) })
+        .finally(() => { lock.current = false })
+    }, POLL_MS)
+    return () => { mounted.current = false; window.clearInterval(timer) }
   }, [load])
   const refresh = async () => {
     if (lock.current) return

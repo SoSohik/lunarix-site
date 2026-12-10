@@ -5,11 +5,13 @@ import { CosmeticMannequin } from '../components/CosmeticMannequin'
 import { useI18n } from '../i18n/context'
 import { COSMETICS_COPY } from '../i18n/cosmetics'
 import { COSMETIC_TYPES, loadTexture, mannequinTexture, type CosmeticType, type TextureKind } from '../lib/cosmetics'
+import { useLoadout } from '../lib/useLoadout'
 import '../styles/cosmetics.css'
 
 export function Cosmetics() {
   const { lang } = useI18n()
   const c = COSMETICS_COPY[lang]
+  const loadout = useLoadout()
   const [baseSkin] = useState(mannequinTexture)
   const [skin, setSkin] = useState<string | null>(null)
   const [cape, setCape] = useState<string | null>(null)
@@ -65,7 +67,7 @@ export function Cosmetics() {
       <div className="cos-type-buttons" role="group" aria-label={c.supported}>
         {COSMETIC_TYPES.map(value => <button key={value} className="btn btn--ghost" aria-pressed={type === value} onClick={() => setType(value)}>{c[value]}</button>)}
       </div>
-      <ClientCosmetics type={type} />
+      <ClientCosmetics type={type} loadout={loadout} />
     </section>
     <details className="cos-local">
       <summary>{c.local}</summary>
@@ -113,6 +115,6 @@ export function Cosmetics() {
     </div>
     <p className="cos-limit small muted">{c.limits}</p>
     </details>
-    <CosmeticsAccountPanel />
+    <CosmeticsAccountPanel loadout={loadout} />
   </div>
 }

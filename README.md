@@ -47,12 +47,12 @@ All backend access goes through one interface, `Backend` in `src/lib/api/types.t
 Actions), set repository variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`, then run it.
 In Supabase Auth settings add the site URL to the redirect allow-list for email confirmation.
 
-## Private content (review only)
+## Shared with the launcher
 
-`#/content` provides browser-local loadout drafts, JSON import/export, private cloud configs,
-Modrinth mods/resource packs and a gated next-launch queue. See [the content contract](docs/CONTENT_SYNC.md).
-Backend SQL/Edge deployment and queue enablement require separate owner approval; no automatic cutover.
+Friends, global chat and the cosmetics loadout use the same Supabase rows as the released
+launcher and game, so both always show the same data: see [docs/LAUNCHER_SHARED_DATA.md](docs/LAUNCHER_SHARED_DATA.md).
+The Configs & mods tab (`#/content`) was removed.
 
 ## Web fitting room
 
-Public local skin/cape previews at `#/cosmetics`: see [docs/COSMETICS.md](docs/COSMETICS.md). Local previews stay separate from authenticated owned-only equipment. See [account equipment contract](docs/COSMETICS_ACCOUNT.md); backend is review-only and in-game sync is not connected.
+Public local skin/cape previews at `#/cosmetics`: see [docs/COSMETICS.md](docs/COSMETICS.md). Signed-in players can equip any client cosmetic; the loadout is stored for the launcher (see docs/LAUNCHER_SHARED_DATA.md).

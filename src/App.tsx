@@ -1,4 +1,3 @@
-import { Content } from './pages/Content'
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { AuthProvider } from './auth/AuthProvider'
@@ -25,7 +24,6 @@ function Shell() {
             <Route path="/cosmetics" element={<Cosmetics />} />
             <Route path="/auth" element={<Auth />} />
             <Route path="/cabinet" element={<Cabinet />} />
-            <Route path="/content" element={<Content />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </motion.main>
