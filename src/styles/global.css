@@ -327,6 +327,37 @@ button, input, textarea { font: inherit; color: inherit; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
 
+/* Shared launcher social data, using existing Candy Orbit tokens. */
+.friends { grid-column: 1 / -1; display: grid; gap: 20px; padding: 32px; border-radius: var(--r-lg); min-width: 0; }
+.friends p, .friends .h3 { margin: 0; }
+.friends__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.friends__head > div { display: grid; gap: 10px; }
+.friends__tabs, .friends__actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.friends__tabs { padding: 6px; border-radius: var(--r-md); background: var(--bg-2); width: fit-content; max-width: 100%; }
+.friends__heading { font: 600 16px var(--body); margin: 0 0 12px; }
+.friends__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.friends__person { display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: var(--r-sm); background: var(--bg-2); min-width: 0; }
+.friends__identity { display: grid; gap: 4px; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.friends__identity > .muted { font: 400 13px var(--mono); }
+.friends__identity details { font-size: 14px; }
+.friends summary { cursor: pointer; color: var(--lilac); font-size: 14px; }
+.friends summary:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
+.friends details[open] > p, .friends__confirm[open] > button { margin-top: 12px; }
+.friends__empty { padding: 24px; background: var(--bg-2); border-radius: var(--r-sm); color: var(--muted); }
+.friends__search { display: grid; gap: 10px; }
+.friends__search > div { display: flex; gap: 12px; align-items: center; }
+.friends__search label { font-size: 14px; font-weight: 600; }
+.friends__search input { min-width: 0; }
+@media (max-width: 560px) {
+  .friends { padding: 24px; }
+  .friends__head { align-items: flex-start; flex-wrap: wrap; }
+  .friends__person { flex-wrap: wrap; }
+  .friends__actions { flex-basis: 100%; }
+  .friends__tabs { width: 100%; }
+  .friends__search > div { flex-wrap: wrap; }
+  .friends__search input { flex: 1 1 100%; }
+}
+
 /* account panel */
 .account { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 32px; padding: 32px; border-radius: var(--r-lg); }
 .account__title { grid-column: 1 / -1; }
