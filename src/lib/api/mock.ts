@@ -1,3 +1,4 @@
+import { createMockChat } from './chat'
 import { daysLeft } from '../subscription'
 import { validEmail, validUsername } from '../profile'
 import { createMockSocial, type MockSocialState } from './mockSocial'
@@ -85,6 +86,14 @@ export function createMockBackend(store: Store = browserStore, now: () => Date =
       })),
       read: () => load().social ?? { requests: [], sequence: 0 },
       write: (social) => { const s = load(); s.social = social; save(s) },
+    }),
+    ...createMockChat(() => {
+      const s = load(), u = current(s)
+      if (!u) return null
+      if ((u.totp || u.email2fa) && !s.mfaOk) throw new Error('second_factor_required')
+      const name = s.profiles[u.id]?.username
+      if (!name) throw new Error('profile_required')
+      return { id: u.id, username: name }
     }),
     mock: true,
     async getUser() { return pub(current(load())) },

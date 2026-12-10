@@ -1,0 +1,14 @@
+.chat-page { max-width: 900px; margin: 48px auto; padding: 0 var(--pad); }
+.chat-page > .lead { margin-bottom: 28px; }
+.chat-room { background: var(--surface-1); border-radius: var(--r-lg); padding: 24px; box-shadow: var(--shadow-1); }
+.chat-room > .chip { max-width: 100%; white-space: normal; }
+.chat-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.chat-history { list-style: none; padding: 0; margin: 24px 0; max-height: 480px; overflow-y: auto; overflow-wrap: anywhere; }
+.chat-history li { background: var(--surface-2); border-radius: var(--r-sm); padding: 16px; margin: 12px 0; }
+.chat-history p { white-space: pre-wrap; margin-bottom: 0; }
+.chat-meta { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; }
+.chat-meta strong { color: var(--lilac); }
+.chat-meta time { color: var(--muted); font-size: 12px; }
+.chat-compose { display: grid; gap: 12px; }
+.chat-compose textarea { resize: vertical; width: 100%; background: var(--surface-2); border: 0; border-radius: var(--r-sm); padding: 16px; }
+@media (max-width: 540px) { .chat-room { padding: 16px; } .chat-toolbar { flex-wrap: wrap; } }
