@@ -1,3 +1,4 @@
+import { createSupabaseChat } from './chat'
 import { createClient, type User as SbUser } from '@supabase/supabase-js'
 import { createSupabaseSocial } from './social'
 import type { AuthResult, Backend, Ban, CodeError, CodeResult, EmailResult, PasswordResult, Plan, Profile, SubscriptionStatus, User, UsernameResult } from './types'
@@ -55,6 +56,7 @@ export function createSupabaseBackend(url: string, anonKey: string, siteUrl: str
   }
   return {
     ...createSupabaseSocial(sb),
+    ...createSupabaseChat(sb),
     mock: false,
     async getUser() { const { data } = await sb.auth.getSession(); return toUser(data.session?.user) },
     onAuthChange(cb) {

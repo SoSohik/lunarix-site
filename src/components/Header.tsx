@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { useCallback, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useAuth } from '../auth/context'
+import { chatCopy } from '../i18n/chat'
 import { useI18n } from '../i18n/context'
 import { backend } from '../lib/api'
 import { LauncherDownload } from './LauncherDownload'
@@ -16,7 +17,7 @@ const drawerItem = {
 }
 
 export function Header() {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   const { user } = useAuth()
   const { pathname, hash } = useLocation()
   const [open, setOpen] = useState(false)
@@ -25,6 +26,7 @@ export function Header() {
 
   const items: { to: string; icon: IconName; label: string; active: boolean }[] = [
     { to: '/', icon: 'home', label: t('nav.home'), active: pathname === '/' && !hash },
+    { to: '/chat', icon: 'spark', label: chatCopy[lang].title, active: pathname === '/chat' },
     { to: '/#features', icon: 'spark', label: t('nav.features'), active: hash === '#features' },
     { to: '/#how', icon: 'steps', label: t('nav.how'), active: hash === '#how' },
     { to: '/#pricing', icon: 'tag', label: t('nav.pricing'), active: hash === '#pricing' },
@@ -38,6 +40,7 @@ export function Header() {
       <div className="header__bar">
         <Link to="/" className="brand" aria-label="Lunarix"><Wordmark /></Link>
         <nav className="header__nav" aria-label="Lunarix">
+          <Link to="/chat">{chatCopy[lang].title}</Link>
           <Link to="/#features">{t('nav.features')}</Link>
           <Link to="/#pricing">{t('nav.pricing')}</Link>
         </nav>
