@@ -5,3 +5,6 @@ verify_jwt = true
 
 [functions.email-2fa]
 verify_jwt = true
+
+[functions.content-queue]
+verify_jwt = true

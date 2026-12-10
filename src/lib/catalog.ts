@@ -39,7 +39,7 @@ export async function catalogVersions(projectId: string, kind: 'mod' | 'resource
     .slice(0, 30).map((v) => ({ id: v.id, name: String(v.name).slice(0, 160), files: (v.files ?? []).filter((f: CatalogVersion['files'][number]) =>
       validSelection({ project_id: projectId, version_id: v.id, file_id: f.filename }) &&
       f.filename.endsWith(kind === 'mod' ? '.jar' : '.zip') &&
-      Number.isSafeInteger(f.size) && f.size > 0 && f.size <= 256 * 1024 * 1024 && /^[a-fA-F0-9]{128}$/.test(f.hashes?.sha512)) }))
+      Number.isSafeInteger(f.size) && f.size > 0 && f.size <= 200 * 1024 * 1024 && /^[a-fA-F0-9]{128}$/.test(f.hashes?.sha512)) }))
     .filter((v) => v.files.length > 0)
 }
 export function addSelection(document: { mods: Selection[]; resourcepacks: Selection[] }, kind: 'mod' | 'resourcepack', selection: Selection) {
