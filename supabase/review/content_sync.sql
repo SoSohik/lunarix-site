@@ -150,8 +150,15 @@ begin
     select coalesce(jsonb_agg((jsonb_build_object('id',q.id,'kind',q.request->'kind','target',q.request->'target',
       'files',q.files,'attempt',q.attempt) || case when q.request->>'kind'='config' then
       jsonb_build_object('document',q.request->'document') else '{}'::jsonb end) order by q.created_at,q.id),'[]') into rows
-      from (select * from lunarix_private.content_queue where user_id=uid and status='pending'
-        and request->'target'=p_payload order by created_at,id limit 20) q;
+      from (
+        select queued.*,sum((select coalesce(sum((entry.value->>'size')::bigint),0)
+          from jsonb_array_elements(queued.files) as entry(value))) over (
+            order by queued.created_at,queued.id rows unbounded preceding) as batch_bytes,
+          sum(jsonb_array_length(queued.files)) over (
+            order by queued.created_at,queued.id rows unbounded preceding) as batch_files
+        from lunarix_private.content_queue queued where queued.user_id=uid and queued.status='pending'
+          and queued.request->'target'=p_payload order by queued.created_at,queued.id limit 20
+      ) q where q.batch_bytes<=2147483648 and q.batch_files<=64;
     return jsonb_build_object('enabled',true,'items',rows);
   elsif p_action='ack' then
     -- ACK remains available when queue is disabled, to finish already staged installs.

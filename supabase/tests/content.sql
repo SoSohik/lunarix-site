@@ -112,6 +112,7 @@ reset role;
 -- Exact aggregate boundary, without fetching or allocating any file bytes.
 do $$
 declare r jsonb; pins jsonb:='[]'; files jsonb:='[]'; pin jsonb; bytes bigint;
+  first_id text; second_id text; third_id text; batch jsonb;
 begin
  for n in 1..11 loop
   pin:=jsonb_build_object('project_id',lpad(n::text,8,'0'),'version_id','Boundary','file_id','boundary'||n||'.jar');
@@ -122,9 +123,55 @@ begin
  end loop;
  r:=jsonb_build_object('kind','config','target','{"minecraft":"1.21.11","loader":"fabric"}'::jsonb,
    'document',current_setting('test.doc')::jsonb||jsonb_build_object('minecraft','1.21.11','loader','fabric','mods',pins));
- perform pg_temp.assert(public.content_enqueue_resolved(current_setting('test.other')::uuid,r,files)->>'ok'='true','2GiB aggregate accepted');
+ first_id:=public.content_enqueue_resolved(current_setting('test.other')::uuid,r,files)->>'id';
+ perform pg_temp.assert(first_id is not null,'2GiB aggregate accepted');
  perform pg_temp.assert(pg_temp.err(public.content_enqueue_resolved(current_setting('test.other')::uuid,r,
    jsonb_set(files,'{10,size}','50331649')),'invalid_selection'),'2GiB+1 aggregate rejected before dedup');
+ r:=jsonb_set(r,'{document,name}','"Second boundary"');
+ second_id:=public.content_enqueue_resolved(current_setting('test.other')::uuid,r,files)->>'id';
+ perform pg_temp.assert(second_id is not null and second_id<>first_id,'second 2GiB pending item accepted');
+ perform set_config('request.jwt.claim.sub',current_setting('test.other'),false);
+ batch:=public.content_sync('pending','{"minecraft":"1.21.11","loader":"fabric"}')->'items';
+ perform pg_temp.assert(jsonb_array_length(batch)=1 and batch->0->>'id'=first_id,
+   'pending returns oldest prefix within 2GiB, not both 4GiB');
+ perform pg_temp.assert(public.content_sync('ack',jsonb_build_object('id',first_id,'attempt',1,'status','installed'))->>'ok'='true',
+   'first batch ACK accepted');
+ batch:=public.content_sync('pending','{"minecraft":"1.21.11","loader":"fabric"}')->'items';
+ perform pg_temp.assert(jsonb_array_length(batch)=1 and batch->0->>'id'=second_id,
+   'next 2GiB item becomes available after ACK without starvation');
+ delete from lunarix_private.content_queue where user_id=current_setting('test.other')::uuid;
+ -- Response-wide file count bound (50+14 fits; next 1 file must wait).
+ pins:='[]'; files:='[]';
+ for n in 1..50 loop
+  pin:=jsonb_build_object('project_id',lpad(n::text,8,'0'),'version_id','Boundary','file_id','count'||n||'.jar');
+  pins:=pins||jsonb_build_array(pin);
+  files:=files||jsonb_build_array(pin||jsonb_build_object('kind','mod','size',1,'sha512',repeat('d',128),
+    'url','https://cdn.modrinth.com/data/'||(pin->>'project_id')||'/versions/Boundary/'||(pin->>'file_id')));
+ end loop;
+ r:=jsonb_set(jsonb_set(r,'{document,mods}',pins),'{document,name}','"50 files"');
+ first_id:=public.content_enqueue_resolved(current_setting('test.other')::uuid,r,files)->>'id';
+ select jsonb_agg(value order by ordinality) into pins
+   from jsonb_array_elements(pins) with ordinality where ordinality<=14;
+ select jsonb_agg(value order by ordinality) into files
+   from jsonb_array_elements(files) with ordinality where ordinality<=14;
+ r:=jsonb_set(jsonb_set(r,'{document,mods}',pins),'{document,name}','"14 files"');
+ second_id:=public.content_enqueue_resolved(current_setting('test.other')::uuid,r,files)->>'id';
+ r:=jsonb_set(jsonb_set(r,'{document,mods}',jsonb_build_array(pins->0)),'{document,name}','"1 file"');
+ third_id:=public.content_enqueue_resolved(current_setting('test.other')::uuid,r,jsonb_build_array(files->0))->>'id';
+ perform pg_temp.assert(first_id is not null and second_id is not null and third_id is not null,'count fixtures accepted');
+ batch:=public.content_sync('pending','{"minecraft":"1.21.11","loader":"fabric"}')->'items';
+ perform pg_temp.assert(jsonb_array_length(batch)=2 and batch->0->>'id'=first_id and batch->1->>'id'=second_id,
+   '64-file response prefix accepted but 65th file deferred');
+ -- An empty config after the over-budget third row must not skip ahead.
+ r:=jsonb_set(jsonb_set(r,'{document,mods}','[]'),'{document,name}','"Empty after overflow"');
+ perform pg_temp.assert(public.content_enqueue_resolved(current_setting('test.other')::uuid,r,'[]')->>'ok'='true','empty config accepted');
+ batch:=public.content_sync('pending','{"minecraft":"1.21.11","loader":"fabric"}')->'items';
+ perform pg_temp.assert(jsonb_array_length(batch)=2,'no later item skips an over-budget older pending item');
+ perform pg_temp.assert(public.content_sync('ack',jsonb_build_object('id',first_id,'attempt',1,'status','installed'))->>'ok'='true',
+   'count-bound prefix ACK accepted');
+ batch:=public.content_sync('pending','{"minecraft":"1.21.11","loader":"fabric"}')->'items';
+ perform pg_temp.assert(jsonb_array_length(batch)=3 and batch->0->>'id'=second_id and batch->1->>'id'=third_id,
+   'deferred file-count items available in order after ACK');
  delete from lunarix_private.content_queue where user_id=current_setting('test.other')::uuid;
 end $$;
 set role authenticated;

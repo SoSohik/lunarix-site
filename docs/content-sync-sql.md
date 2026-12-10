@@ -38,8 +38,12 @@ When disabled, pending returns `{enabled:false,items:[]}`; queue list/retry/
 authorization/enqueue return `queue_disabled`. Config storage remains usable.
 ACK remains usable when disabled so an in-flight installation can finish.
 Non-config pending items omit `document` (consumers must use `kind`).
-Pending returns at most 20 exact-target pending rows, oldest first; no installed
-or failed rows leak into it. Total queue history is bounded at 100 rows per UID.
+Pending returns an oldest-first prefix of at most 20 exact-target pending rows,
+whose combined file count never exceeds 64 and combined file sizes never exceed
+2GiB (2147483648 bytes). Each valid item fits individually, so ACKing the returned prefix makes later items available;
+an accumulated queue cannot wedge the launcher's per-response download budget.
+No installed or failed rows leak into it. Total queue history is bounded at
+100 rows per UID.
 
 ACK is idempotent for the same UID, ID, attempt and terminal status; the first
 error is retained on repeats. A conflicting status, old attempt or foreign ID
@@ -111,6 +115,9 @@ retry isolation, config storage/export targets, strict malformed inputs and CDN
 projection rejection, ACK idempotency/staleness, dedup, rate and storage quotas.
 Parallel sessions prove one identical enqueue row, exactly one retry increment,
 and at most ten resolver authorizations from twelve simultaneous requests.
+Two pending 2GiB items return one at a time, with the second available after ACK.
+50-file + 14-file + 1-file pending items return the first 64 files, defer the
+65th, never skip an over-budget older row, and expose deferred items after ACK.
 
 No Supabase production migration, grant, binding, account, or live download is
 part of this verification. Real accounts, Edge deployment and native Windows
