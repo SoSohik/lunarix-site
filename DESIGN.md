@@ -19,3 +19,11 @@ Replaces "Night Arena". Shared with the launcher; full tokens in the job's
   the marquee stop under `prefers-reduced-motion`.
 - References: Discord 2023 marketing (chunky rounded display, color fields), Arc/Raycast (glass,
   springs), Lunar Client / Modrinth (gamer pill nav, rounded cards).
+
+## Cosmetics fitting room
+
+An app surface, not a new marketing theme: preserve Candy Orbit's grape surfaces, 44/20/16/14/12 type scale and lime action color. Workflow: public introduction → large working turntable → adjacent local texture controls → real client type availability → honest collection boundary.
+
+References stay the existing Discord/Modrinth direction: gamer-lobby density and controls (Modrinth), rounded expressive display and separated fill planes (Discord). Deliberate deviation: one asymmetric working mannequin stage instead of a decorative asset grid. No third-party images; all sample pixel art is original. Scoped radii use 14/22/32px tokens; standard 24/28/32px spacing; lime pressed states and native accessible controls.
+
+Visual review: increase original mannequin limb contrast against the grape stage; initial rear angle exposes the cape. Desktop/mobile and UA/EN/RU reviewed with reduced motion.

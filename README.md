@@ -52,3 +52,7 @@ In Supabase Auth settings add the site URL to the redirect allow-list for email 
 `#/content` provides browser-local loadout drafts, JSON import/export, private cloud configs,
 Modrinth mods/resource packs and a gated next-launch queue. See [the content contract](docs/CONTENT_SYNC.md).
 Backend SQL/Edge deployment and queue enablement require separate owner approval; no automatic cutover.
+
+## Web fitting room
+
+Public local skin/cape previews at `#/cosmetics`: see [docs/COSMETICS.md](docs/COSMETICS.md). No inventory or equipment writes.
