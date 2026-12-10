@@ -117,3 +117,17 @@ describe('legitimate public Modrinth selection', () => {
     vi.unstubAllGlobals()
   })
 })
+
+
+describe('bounded browser catalog transport', () => {
+  it('rejects oversized streaming responses before parsing and malformed entries safely', async () => {
+    const fetcher = vi.fn().mockResolvedValueOnce(new Response('x'.repeat(2 * 1024 * 1024 + 1)))
+    vi.stubGlobal('fetch', fetcher)
+    try {
+      const target = { minecraft: '1.21.11', loader: 'fabric' as const }
+      await expect(searchCatalog('orbit', 'mod', target)).rejects.toThrow('upstream_unavailable')
+      fetcher.mockResolvedValueOnce(new Response(JSON.stringify([null, { id: 'Version1', project_id: 'Project1', game_versions: 'not-an-array', loaders: [] }])))
+      expect(await catalogVersions('Project1', 'mod', target)).toEqual([])
+    } finally { vi.unstubAllGlobals() }
+  })
+})

@@ -56,6 +56,20 @@ describe('server-owned exact Modrinth resolver', () => {
     const fetcher = upstream({ ...project, project_type: 'resourcepack' }, { ...version, loaders: ['minecraft'], files: [{ ...file, filename: rp.file_id, url: file.url.replace('orbit.jar', 'orbit.zip') }] })
     expect((await resolveRequest(r, fetcher))[0]).toMatchObject({ kind: 'resourcepack', file_id: 'orbit.zip' })
   })
+  it('rejects aggregate item payload above 2GiB', async () => {
+    const pins = Array.from({ length: 11 }, (_, i) => ({ project_id: `P${String(i).padStart(7, '0')}`, version_id: `V${String(i).padStart(7, '0')}`, file_id: `mod-${i}.jar` }))
+    const fetcher = vi.fn(async (input: RequestInfo | URL) => {
+      const value = String(input).split('/').at(-1)!
+      const pin = pins.find((p) => p.project_id === value || p.version_id === value)!
+      const body = value.startsWith('P') ? { id: pin.project_id, project_type: 'mod' } : {
+        ...version, id: pin.version_id, project_id: pin.project_id,
+        files: [{ ...file, filename: pin.file_id, size: MAX_FILE_BYTES, url: `https://cdn.modrinth.com/data/${pin.project_id}/versions/${pin.version_id}/${pin.file_id}` }],
+      }
+      return new Response(JSON.stringify(body))
+    })
+    const request = parseRequest({ kind: 'config', target, document: { schema_version: 1, name: 'Large', ...target, mods: pins, resourcepacks: [] } })
+    await expect(resolveRequest(request, fetcher)).rejects.toThrow('limit_reached')
+  })
   it('bounds bodies independently of Content-Length', async () => {
     await expect(boundedJson(new Response('x'.repeat(101)), 100)).rejects.toThrow('invalid_document')
     await expect(boundedJson(new Response('{}', { headers: { 'content-length': '101' } }), 100)).rejects.toThrow('invalid_document')

@@ -1,3 +1,5 @@
+import { boundedJson } from '../_shared/json.ts'
+export { boundedJson } from '../_shared/json.ts'
 import { parseConfig, validSelection, validTarget, type QueueRequest, type Selection, type Target } from '../_shared/content.ts'
 
 export const MAX_FILE_BYTES = 200 * 1024 * 1024
@@ -24,24 +26,6 @@ export function parseRequest(v: unknown): QueueRequest {
   if ((v.kind !== 'mod' && v.kind !== 'resourcepack') || 'document' in v || !validSelection(v.selection) ||
     !v.selection.file_id.endsWith(v.kind === 'mod' ? '.jar' : '.zip')) throw new Error('invalid_selection')
   return { kind: v.kind, target, selection: v.selection }
-}
-/** Read a bounded body even when upstream/client omits Content-Length. */
-export async function boundedJson(response: Response, limit: number): Promise<unknown> {
-  if (Number(response.headers.get('content-length')) > limit) { await response.body?.cancel(); throw new Error('invalid_document') }
-  const reader = response.body?.getReader()
-  if (!reader) throw new Error('invalid_document')
-  const chunks: Uint8Array[] = []; let size = 0
-  try {
-    while (true) {
-      const { done, value } = await reader.read(); if (done) break
-      size += value.length
-      if (size > limit) throw new Error('invalid_document')
-      chunks.push(value)
-    }
-  } finally { await reader.cancel() }
-  const bytes = new Uint8Array(size); let offset = 0
-  for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.length }
-  try { return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes)) } catch { throw new Error('invalid_document') }
 }
 export async function resolveRequest(request: QueueRequest, fetcher: typeof fetch = fetch): Promise<ResolvedFile[]> {
   const signal = AbortSignal.timeout(30_000)
@@ -80,6 +64,7 @@ export async function resolveRequest(request: QueueRequest, fetcher: typeof fetc
       !record(f.hashes) || typeof f.hashes.sha512 !== 'string' || !/^[a-fA-F0-9]{128}$/.test(f.hashes.sha512)) throw new Error('invalid_selection')
     files.push({ ...selection, kind, url, sha512: f.hashes.sha512.toLowerCase(), size: f.size as number })
   }
+  if (files.reduce((sum, f) => sum + f.size, 0) > 2 * 1024 * 1024 * 1024) throw new Error('limit_reached')
   // Two different upstream versions must not collide in a destination directory.
   if (new Set(files.map((f) => `${f.kind}/${f.file_id.toLowerCase()}`)).size !== files.length) throw new Error('invalid_selection')
   return files
