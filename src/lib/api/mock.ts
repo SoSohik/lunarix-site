@@ -1,4 +1,5 @@
 import { createMockChat } from './chat'
+import { createMockContent, type CloudConfig } from './content'
 import { daysLeft } from '../subscription'
 import { validEmail, validUsername } from '../profile'
 import { createMockSocial, type MockSocialState } from './mockSocial'
@@ -23,6 +24,7 @@ export const DEMO_CODE = '123456'
 interface MockSub { plan: string; expires_at: string | null }
 interface MockProfile { username: string | null; display_name: string | null; bio: string; avatar: string | null; v: number }
 interface MockState {
+  content?: Record<string, CloudConfig[]>
   social?: MockSocialState
   users: MockUser[]
   session: string | null
@@ -75,6 +77,15 @@ export function createMockBackend(store: Store = browserStore, now: () => Date =
   }
 
   return {
+    ...createMockContent({
+      authorize: () => {
+        const s = load(), { u } = me(s)
+        if ((u.totp || u.email2fa) && !s.mfaOk) throw new Error('second_factor_required')
+        return u.id
+      },
+      read: () => { const s = load(); return s.content?.[me(s).u.id] ?? [] },
+      write: (configs) => { const s = load(), { u } = me(s); s.content ??= {}; s.content[u.id] = configs; save(s) },
+    }),
     ...createMockSocial({
       authorize: () => {
         const s = load(), { u, p } = me(s)
