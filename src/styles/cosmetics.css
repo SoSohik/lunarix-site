@@ -1,0 +1,54 @@
+/* Candy Orbit fitting room: preserve app tokens; one working turntable, no fake inventory. */
+.cosmetics { max-width: var(--max); margin: auto; padding: 140px var(--pad) 64px; }
+.cos-heading { max-width: 850px; margin-bottom: 36px; }
+.cos-heading h1 { font: 700 clamp(28px, 4.4vw, 44px)/1.2 var(--display); letter-spacing: -.02em; margin: 20px 0; }
+.cos-workbench { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(300px, 1fr); gap: 28px; }
+.cos-stage-panel { background: var(--surface-1); border-radius: var(--r-lg); padding: 24px; min-width: 0; box-shadow: var(--shadow-1); }
+.cos-stage-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.cos-stage { height: 380px; position: relative; perspective: 900px; display: grid; place-items: center; cursor: grab; touch-action: pan-y; overflow: hidden; user-select: none; }
+.cos-stage:active { cursor: grabbing; }
+.cos-orbit { position: absolute; width: 230px; height: 65px; border-radius: 50%; background: var(--surface-2); box-shadow: 0 16px 50px #0007; top: 300px; }
+.cos-model { width: 96px; height: 192px; position: relative; transform-style: preserve-3d; }
+.cos-cube { position: absolute; transform-style: preserve-3d; }
+.cos-face { position: absolute; left: 50%; top: 50%; image-rendering: pixelated; backface-visibility: hidden; }
+.cos-face--1 { filter: brightness(.85); }.cos-face--2,.cos-face--3 { filter: brightness(.72); }.cos-face--5 { filter: brightness(.6); }
+.cos-hint { text-align: center; margin: 0 0 20px; }
+.cos-sliders { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; }
+.cos-sliders label { font-size: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+.cos-sliders output { color: var(--muted); font-family: var(--mono); }
+.cos-sliders input { width: 100%; accent-color: var(--lime); min-height: 32px; margin: 0; }
+.cos-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.cos-controls { padding: 8px 0; min-width: 0; }
+.cos-control-group { margin-bottom: 24px; }
+.cos-control-group p { margin: 10px 0 16px; }
+.cos-swatches { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin-top: 16px; }
+.cos-swatch { color: var(--muted); font: 600 12px/1.4 var(--body); background: var(--surface-1); border: 0; border-radius: var(--r-sm); padding: 10px; cursor: pointer; }
+.cos-swatch-art { display: grid; place-items: center; height: 76px; margin-bottom: 8px; font: 700 44px var(--display); color: var(--lime); }
+.cos-swatch-art--pulse { color: var(--pink); }.cos-swatch-art--none { color: var(--faint); }
+.cos-swatch[aria-pressed=true],.cos-arm-model [aria-pressed=true],.cos-type-buttons [aria-pressed=true] { background: var(--surface-3); color: var(--lime); box-shadow: inset 0 -3px var(--lime); }
+.cos-swatch:hover { background: var(--surface-2); }
+.cos-upload { position: relative; overflow: hidden; width: 100%; cursor: pointer; }
+.cos-upload input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.cos-upload:focus-within { outline: 2px solid var(--lime); outline-offset: 3px; }
+.cos-arm-model { display: flex; flex-wrap: wrap; gap: 8px; }
+.cos-status { font-size: 14px; color: var(--ok); min-height: 24px; margin: 0; }
+.cos-status--loading { color: var(--muted); }.cos-status--error { color: var(--err); }
+.cos-limit { margin: 16px 0 56px; max-width: 750px; }
+.cos-type-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0; }
+.cos-availability { display: flex; gap: 28px; align-items: center; padding: 28px; background: var(--surface-1); border-radius: var(--r-md); min-height: 160px; }
+.cos-availability p { margin: 8px 0 0; max-width: 720px; }
+.cos-type-index { font: 700 44px var(--display); color: var(--lilac); }
+.cos-inventory { padding: 32px 0 0; max-width: 750px; }.cos-inventory p { margin-bottom: 0; }
+@media (max-width: 760px) {
+  .cosmetics { padding-top: 110px; }.cos-workbench { grid-template-columns: 1fr; gap: 24px; }
+  .cos-stage-panel { padding: 16px; }.cos-stage { height: 350px; }.cos-orbit { top: 285px; }
+  .cos-availability { padding: 20px; gap: 16px; }.cos-type-index { font-size: 28px; }
+  .cos-sliders { gap: 16px; }.cos-actions .btn { padding: 0 14px; }
+}
+
+.cos-account { margin-top: 48px; padding: 28px; background: var(--surface-1); border-radius: var(--r-md); }
+.cos-account > p { max-width: 750px; }
+.cos-account-items { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 16px; }
+.cos-account-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; background: var(--surface-2); padding: 20px; border-radius: var(--r-sm); overflow-wrap: anywhere; }
+.cos-account-item > div { flex: 1 1 240px; min-width: 0; }
+.cos-account-item h3 { margin: 8px 0; }.cos-account-item p { margin: 0; }

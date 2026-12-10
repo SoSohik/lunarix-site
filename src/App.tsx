@@ -9,6 +9,7 @@ import { Auth } from './pages/Auth'
 import { Cabinet } from './pages/Cabinet'
 import { Chat } from './pages/Chat'
 import { Landing } from './pages/Landing'
+import { Cosmetics } from './pages/Cosmetics'
 
 function Shell() {
   const location = useLocation()
@@ -21,6 +22,7 @@ function Shell() {
           <Routes location={location}>
             <Route path="/" element={<Landing />} />
             <Route path="/chat" element={<Chat />} />
+            <Route path="/cosmetics" element={<Cosmetics />} />
             <Route path="/auth" element={<Auth />} />
             <Route path="/cabinet" element={<Cabinet />} />
             <Route path="/content" element={<Content />} />

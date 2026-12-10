@@ -43,6 +43,9 @@ psql -X -v ON_ERROR_STOP=1 -f supabase/migrations/20261210120000_site_social.sql
 # Reapply before assertions: bindings and legacy rows must survive.
 psql -X -v ON_ERROR_STOP=1 -f supabase/migrations/20261210120000_site_social.sql
 psql -X -v ON_ERROR_STOP=1 -f supabase/tests/social.sql
+psql -X -v ON_ERROR_STOP=1 -f supabase/review_only/site_cosmetics.sql
+psql -X -v ON_ERROR_STOP=1 -f supabase/tests/cosmetics.sql
+bash supabase/tests/cosmetics_concurrency.sh
 bash supabase/tests/social_concurrency.sh
 psql -X -v ON_ERROR_STOP=1 -f supabase/review/site_chat.sql
 psql -X -v ON_ERROR_STOP=1 -f supabase/review/site_chat.sql

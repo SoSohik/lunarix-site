@@ -5,6 +5,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { useAuth } from '../auth/context'
 import { chatCopy } from '../i18n/chat'
 import { useI18n } from '../i18n/context'
+import { COSMETICS_COPY } from '../i18n/cosmetics'
 import { backend } from '../lib/api'
 import { LauncherDownload } from './LauncherDownload'
 import { Drawer } from './Drawer'
@@ -30,6 +31,7 @@ export function Header() {
     { to: '/chat', icon: 'spark', label: chatCopy[lang].title, active: pathname === '/chat' },
     { to: '/#features', icon: 'spark', label: t('nav.features'), active: hash === '#features' },
     { to: '/#how', icon: 'steps', label: t('nav.how'), active: hash === '#how' },
+    { to: '/cosmetics', icon: 'wand', label: COSMETICS_COPY[lang].nav, active: pathname === '/cosmetics' },
     { to: '/#pricing', icon: 'tag', label: t('nav.pricing'), active: hash === '#pricing' },
     { to: '/content', icon: 'spark', label: contentCopy[lang].nav, active: pathname === '/content' },
     user
@@ -44,6 +46,7 @@ export function Header() {
         <nav className="header__nav" aria-label="Lunarix">
           <Link to="/chat">{chatCopy[lang].title}</Link>
           <Link to="/#features">{t('nav.features')}</Link>
+          <Link to="/cosmetics">{COSMETICS_COPY[lang].nav}</Link>
           <Link to="/#pricing">{t('nav.pricing')}</Link>
           <Link to="/content">{contentCopy[lang].nav}</Link>
         </nav>
