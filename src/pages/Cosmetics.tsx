@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type ChangeEvent } from 'react'
+import { CosmeticsAccountPanel } from '../components/CosmeticsAccountPanel'
 import { CosmeticMannequin } from '../components/CosmeticMannequin'
 import { useI18n } from '../i18n/context'
 import { COSMETICS_COPY } from '../i18n/cosmetics'
@@ -121,6 +122,6 @@ export function Cosmetics() {
         <div><h3 className="h3">{c[type]}</h3><p>{type === 'CAPE' ? c.capeInfo : c.unavailable}</p>{type !== 'CAPE' && <p className="muted">{c.geometry}</p>}</div>
       </div>
     </section>
-    <section className="cos-inventory"><h2 className="h3">{c.inventory}</h2><p className="muted">{c.inventoryInfo}</p></section>
+    <CosmeticsAccountPanel />
   </div>
 }

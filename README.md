@@ -55,4 +55,4 @@ Backend SQL/Edge deployment and queue enablement require separate owner approval
 
 ## Web fitting room
 
-Public local skin/cape previews at `#/cosmetics`: see [docs/COSMETICS.md](docs/COSMETICS.md). No inventory or equipment writes.
+Public local skin/cape previews at `#/cosmetics`: see [docs/COSMETICS.md](docs/COSMETICS.md). Local previews stay separate from authenticated owned-only equipment. See [account equipment contract](docs/COSMETICS_ACCOUNT.md); backend is review-only and in-game sync is not connected.

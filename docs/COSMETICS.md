@@ -1,8 +1,11 @@
 # Web cosmetics: deliberately local fitting room
 
-`#/cosmetics` is a public, unauthenticated route. Its only output is in-memory preview state.
-It never reads or changes ownership, entitlements, purchases, game equipment, profiles,
-subscriptions, sharing preferences or production data. Existing authentication is untouched.
+`#/cosmetics` is a public, unauthenticated route. It includes an in-memory fitting room and a separate sign-in-gated equipment panel.
+The local mannequin never changes account state. A separate authenticated account
+equipment panel can equip/unequip already-owned items through a proposed RPC.
+It never grants ownership, purchases, uploads local textures or changes production data
+in this task. See [COSMETICS_ACCOUNT.md](COSMETICS_ACCOUNT.md) for the review-only
+contract and the explicit missing launcher/game sync.
 
 ## Source contract inspected 2026-12-10
 

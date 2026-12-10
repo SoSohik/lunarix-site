@@ -106,6 +106,9 @@ export function createMockBackend(store: Store = browserStore, now: () => Date =
       if (!name) throw new Error('profile_required')
       return { id: u.id, username: name }
     }),
+    // Preview demo never invents real ownership or pretends to save account equipment.
+    async cosmeticsOverview() { throw new Error('backend_pending') },
+    async equipCosmetic() { throw new Error('backend_pending') },
     mock: true,
     async getUser() { return pub(current(load())) },
     onAuthChange(cb) { listeners.add(cb); return () => { listeners.delete(cb) } },

@@ -45,3 +45,10 @@
   .cos-availability { padding: 20px; gap: 16px; }.cos-type-index { font-size: 28px; }
   .cos-sliders { gap: 16px; }.cos-actions .btn { padding: 0 14px; }
 }
+
+.cos-account { margin-top: 48px; padding: 28px; background: var(--surface-1); border-radius: var(--r-md); }
+.cos-account > p { max-width: 750px; }
+.cos-account-items { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 16px; }
+.cos-account-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; background: var(--surface-2); padding: 20px; border-radius: var(--r-sm); overflow-wrap: anywhere; }
+.cos-account-item > div { flex: 1 1 240px; min-width: 0; }
+.cos-account-item h3 { margin: 8px 0; }.cos-account-item p { margin: 0; }
