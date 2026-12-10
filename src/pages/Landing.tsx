@@ -10,7 +10,7 @@ import { Reveal } from '../components/Reveal'
 import { Toast } from '../components/Toast'
 import { useI18n } from '../i18n/context'
 import type { Key } from '../i18n/dict'
-import { LAUNCHER_URL } from '../lib/config'
+import { LauncherDownload } from '../components/LauncherDownload'
 import { useCheckout } from '../lib/useCheckout'
 import { usePlans } from '../lib/usePlans'
 import { useToast } from '../lib/useToast'
@@ -53,7 +53,7 @@ export function Landing() {
             {t('hero.lead')}
           </motion.p>
           <motion.div className="hero__cta" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.45, ease }}>
-            <a className="btn btn--big" href={LAUNCHER_URL}><Icon name="download" />{t('hero.download')}</a>
+            <LauncherDownload className="btn btn--big" />
             <Link className="btn btn--ghost btn--big" to="/#pricing">{t('hero.pricing')}</Link>
           </motion.div>
           <motion.p className="hero__meta" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7 }}>
@@ -110,7 +110,7 @@ export function Landing() {
             {user
               ? <Link className="btn btn--big" to="/cabinet">{t('nav.cabinet')}</Link>
               : <Link className="btn btn--big" to="/auth">{t('cta.signup')}</Link>}
-            <a className="btn btn--ghost btn--big" href={LAUNCHER_URL}>{t('hero.download')}</a>
+            <LauncherDownload className="btn btn--ghost btn--big" />
           </div>
         </Reveal>
       </section>

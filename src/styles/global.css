@@ -377,3 +377,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .secret { padding: 2px 8px; border-radius: 8px; background: var(--bg-2); color: var(--text); font: 600 14px var(--mono); word-break: break-all; }
 @media (max-width: 900px) { .security__options, .security__enroll { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .security { padding: 24px; } }
+
+/* Distribution status uses the existing Candy Orbit type/spacing tokens. */
+.launcher-download { min-width: 0; max-width: 100%; }
+.launcher-download__status { max-width: 32ch; margin: 8px 0 0; font-size: 12px; line-height: 1.5; }
