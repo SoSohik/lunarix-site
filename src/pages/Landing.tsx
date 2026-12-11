@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useAuth } from '../auth/context'
 import { HeroArt } from '../components/HeroArt'
@@ -19,6 +19,8 @@ const FEATURES: { id: 'f1' | 'f2' | 'f3' | 'f4'; icon: IconName }[] = [
   { id: 'f1', icon: 'grid' }, { id: 'f2', icon: 'hud' }, { id: 'f3', icon: 'cloud' }, { id: 'f4', icon: 'wand' },
 ]
 const ease = [0.2, 0.8, 0.2, 1] as const
+// The module list is ~60 kB; load it with the section, not with the page shell.
+const ClickGuiPreview = lazy(() => import('../components/ClickGuiPreview').then(m => ({ default: m.ClickGuiPreview })))
 
 export function Landing() {
   const { t } = useI18n()
@@ -76,6 +78,14 @@ export function Landing() {
             </Reveal>
           ))}
         </ul>
+      </section>
+
+      <section className="section gui-section" id="clickgui">
+        <Reveal>
+          <h2 className="h2">{t('gui.title')}</h2>
+          <p className="lead">{t('gui.lead')}</p>
+        </Reveal>
+        <Reveal><Suspense fallback={<div className="gui gui--loading" />}><ClickGuiPreview /></Suspense></Reveal>
       </section>
 
       <section className="section" id="how">

@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useAuth } from '../auth/context'
 import { backend } from './api'
-import { clientItemId, equipError, type CosmeticLoadout, type EquipError } from './api/cosmetics'
-import type { CosmeticType } from './cosmetics'
+import { clientItemId, equipError, type CosmeticLoadout, type EquipError, type GameLoadout } from './api/cosmetics'
+import { COSMETIC_TYPES, type CosmeticType } from './cosmetics'
 
 export interface LoadoutState {
   signedIn: boolean
@@ -14,7 +14,11 @@ export interface LoadoutState {
   refresh(): void
   /** Wear the client cosmetic with this index, or take off whatever is worn of `type` (index null). */
   equip(type: CosmeticType, index: number | null): void
+  /** Save a whole outfit at once (slot → client index; a missing slot is taken off). */
+  saveOutfit(outfit: GameLoadout): void
   worn(type: CosmeticType): number | null
+  /** Everything worn now, slot → client index. */
+  outfit: GameLoadout
 }
 
 /** One account loadout shared by the catalog viewer and the account panel. */
@@ -54,9 +58,19 @@ export function useLoadout(): LoadoutState {
     const revision = data.revision
     void run(() => backend.equipCosmetic(owner, type, index === null ? null : clientItemId(index), revision), true)
   }, [owner, data, run])
+  const saveOutfit = useCallback((outfit: GameLoadout) => {
+    if (!owner || !data) return
+    const revision = data.revision
+    void run(() => backend.saveLoadout(owner, outfit, revision), true)
+  }, [owner, data, run])
   const worn = useCallback((type: CosmeticType) => {
     const id = data?.equipped.find((e) => e.type === type)?.item_id
     return data?.owned.find((o) => o.id === id)?.client_index ?? null
   }, [data])
-  return { signedIn: !!user, ready, data, error, busy, saved, refresh, equip, worn }
+  const outfit = useMemo(() => {
+    const out: GameLoadout = {}
+    for (const type of COSMETIC_TYPES) { const index = worn(type); if (index !== null) out[type] = index }
+    return out
+  }, [worn])
+  return { signedIn: !!user, ready, data, error, busy, saved, refresh, equip, saveOutfit, worn, outfit }
 }

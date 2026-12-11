@@ -12,6 +12,8 @@ export interface CosmeticLoadout {
 export interface CosmeticsBackend {
   cosmeticsOverview(ownerId: string): Promise<CosmeticLoadout>
   equipCosmetic(ownerId: string, type: CosmeticType, itemId: string | null, revision: number): Promise<CosmeticLoadout>
+  /** Replace the whole outfit in one save (what the wardrobe's "wear this look" does). */
+  saveLoadout(ownerId: string, worn: GameLoadout, revision: number): Promise<CosmeticLoadout>
 }
 export const EQUIP_ERRORS = ['backend_pending', 'not_authenticated', 'second_factor_required', 'session_changed', 'not_owned', 'stale_revision', 'invalid_selection', 'generic'] as const
 export type EquipError = typeof EQUIP_ERRORS[number]
@@ -47,6 +49,17 @@ export function createSupabaseCosmetics(sb: SupabaseClient): CosmeticsBackend {
   return {
     cosmeticsOverview: ownerId => call(ownerId, 'overview'),
     equipCosmetic: (ownerId, type, item, revision) => call(ownerId, item === null ? 'unequip' : 'equip', type, item, revision),
+    // The RPC contract is per slot: apply only the slots that change, chaining revisions.
+    async saveLoadout(ownerId, worn, revision) {
+      let current = await call(ownerId, 'overview')
+      if (current.revision !== revision) throw new Error('stale_revision')
+      for (const type of COSMETIC_TYPES) {
+        const now = current.equipped.find(e => e.type === type)?.item_id ?? null
+        const next = worn[type] === undefined ? null : clientItemId(worn[type]!)
+        if (now !== next) current = await call(ownerId, next === null ? 'unequip' : 'equip', type, next, current.revision)
+      }
+      return current
+    },
   }
 }
 
@@ -64,6 +77,20 @@ export function gameLoadout(value: unknown): GameLoadout {
     if (Number.isInteger(index) && Number(index) >= 0 && Number(index) < 256
       && !CLIENT_COSMETICS.some(c => c.index === index && c.type !== type)
       && !Object.values(out).includes(index as number)) out[type] = index as number
+  }
+  return out
+}
+/**
+ * A requested outfit, checked slot by slot: a catalog item of that slot, or whatever the game
+ * already wears there (items the site cannot preview stay untouched). Throws invalid_selection.
+ */
+export function checkOutfit(worn: GameLoadout, current: GameLoadout): GameLoadout {
+  const out: GameLoadout = {}
+  for (const type of COSMETIC_TYPES) {
+    const index = worn[type]
+    if (index === undefined) continue
+    if (index !== current[type] && !CLIENT_COSMETICS.some(c => c.index === index && c.type === type)) throw new Error('invalid_selection')
+    out[type] = index
   }
   return out
 }
@@ -101,6 +128,15 @@ export function createLauncherCosmetics(db: SupabaseClient, me: () => Promise<st
     const status = data.find(r => r.id !== loadoutRowId(name))
     return { worn: gameLoadout(record(status?.content) ? status.content.cosmetics : null), revision: 0 }
   }
+  const write = async (name: string, worn: GameLoadout, current: { revision: number }) => {
+    const next = Math.max(Math.floor(Date.now() / 1000), current.revision + 1)
+    const { error } = await db.from('cloud_configs').upsert({
+      id: loadoutRowId(name), name: LOADOUT_NAME, author: name, description: LOADOUT_NAME, downloads: 0,
+      content: { ...worn, updated_at: next },
+    }, { onConflict: 'id' })
+    if (error) throw new Error('generic')
+    return toLoadout(worn, next)
+  }
   return {
     async cosmeticsOverview() {
       const { worn, revision } = await read(await actor())
@@ -117,13 +153,13 @@ export function createLauncherCosmetics(db: SupabaseClient, me: () => Promise<st
         if (!item || item.type !== type) throw new Error('invalid_selection')
         worn[type] = item.index
       }
-      const next = Math.max(Math.floor(Date.now() / 1000), current.revision + 1)
-      const { error } = await db.from('cloud_configs').upsert({
-        id: loadoutRowId(name), name: LOADOUT_NAME, author: name, description: LOADOUT_NAME, downloads: 0,
-        content: { ...worn, updated_at: next },
-      }, { onConflict: 'id' })
-      if (error) throw new Error('generic')
-      return toLoadout(worn, next)
+      return write(name, worn, current)
+    },
+    async saveLoadout(_ownerId, worn, revision) {
+      const name = await actor()
+      const current = await read(name)
+      if (current.revision !== revision) throw new Error('stale_revision')
+      return write(name, checkOutfit(worn, current.worn), current)
     },
   }
 }

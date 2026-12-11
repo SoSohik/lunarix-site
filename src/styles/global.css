@@ -421,3 +421,84 @@ button, input, textarea { font: inherit; color: inherit; }
   .header--app .header__bar { background: var(--surface-1); }
 }
 .msg--pending { margin: 16px 0 0; color: var(--muted); background: var(--surface-2); padding: 16px; border-radius: var(--r-sm); font-weight: 400; overflow-wrap: anywhere; }
+
+/* ClickGUI preview: in-game look (dark panel, one accent from the chosen theme). */
+.gui-section .lead { margin-bottom: 32px; }
+.gui {
+  --gui-accent: #7c8ff6; --gui-alpha: .9; --gui-blur: 12px;
+  display: grid; grid-template-columns: 200px minmax(0, 1fr); height: 540px; border-radius: var(--r-md); overflow: hidden;
+  background: radial-gradient(70% 90% at 100% 0%, color-mix(in srgb, var(--gui-accent) 22%, transparent), transparent 60%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M0 0h12v12H0zM12 12h12v12H12z' fill='%23ffffff05'/%3E%3C/svg%3E"), #0b0f1a;
+  color: #fff; font: 500 14px/1.4 var(--body);
+}
+.gui--shadow { box-shadow: 0 30px 80px -30px color-mix(in srgb, var(--gui-accent) 55%, transparent), var(--shadow-2); }
+.gui__side, .gui__main { background: rgb(15 15 15 / var(--gui-alpha)); backdrop-filter: blur(var(--gui-blur)); -webkit-backdrop-filter: blur(var(--gui-blur)); }
+.gui__side { display: flex; flex-direction: column; gap: 18px; padding: 18px 12px; border-right: 1px solid #ffffff0f; }
+.gui__brand { display: flex; align-items: center; gap: 10px; padding: 0 8px; font: 800 18px/1 var(--display); letter-spacing: -.02em; }
+.gui__dot { width: 12px; height: 12px; border-radius: 50%; background: var(--gui-accent); box-shadow: 0 0 14px var(--gui-accent); }
+.gui__cats { display: grid; gap: 4px; }
+.gui__cat { display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px; border: 0; border-radius: 10px; background: none; color: #b1b1b1; font-weight: 600; text-align: left; cursor: pointer; transition: background .15s, color .15s; }
+.gui__cat span { width: 18px; text-align: center; opacity: .8; }
+.gui__cat:hover { background: #ffffff0a; color: #fff; }
+.gui__cat[aria-pressed=true] { background: color-mix(in srgb, var(--gui-accent) 18%, transparent); color: var(--gui-accent); }
+.gui__cat--themes { margin-top: 10px; }
+.gui__main { display: flex; flex-direction: column; min-width: 0; }
+.gui__top { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid #ffffff0f; }
+.gui__search { flex: 1; min-width: 0; max-width: 280px; height: 36px; padding: 0 14px; border: 1px solid #ffffff14; border-radius: 8px; background: #00000059; color: #fff; outline: none; }
+.gui__search:focus { border-color: var(--gui-accent); }
+.gui__count { margin-left: auto; color: #b1b1b1; font-size: 13px; white-space: nowrap; }
+.gui__mods { list-style: none; margin: 0; padding: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-content: start; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #ffffff26 transparent; }
+.gui__mod { align-self: start; border-radius: 10px; background: #ffffff0a; transition: background .15s; min-width: 0; }
+.gui__mod--on { background: color-mix(in srgb, var(--gui-accent) 12%, #ffffff08); }
+.gui__modhead { display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
+.gui__modname { display: grid; gap: 2px; flex: 1; min-width: 0; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
+.gui__modname strong { font-weight: 700; }
+.gui__mod--on .gui__modname strong { color: var(--gui-accent); }
+.gui__modname span { color: #8d8d8d; font-size: 12px; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.gui__switch { position: relative; flex: none; width: 36px; height: 20px; padding: 0; border: 0; border-radius: 10px; background: #ffffff1f; cursor: pointer; transition: background .15s; }
+.gui__switch span { position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.gui__switch[aria-checked=true] { background: var(--gui-accent); }
+.gui__switch[aria-checked=true] span { transform: translateX(16px); }
+.gui__settings { display: grid; gap: 10px; padding: 4px 12px 12px; border-top: 1px solid #ffffff0f; }
+.gui__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding-top: 8px; color: #d6d6d6; font-size: 13px; }
+.gui__row output { color: #b1b1b1; font-family: var(--mono); font-size: 12px; }
+.gui__row--slider input { flex-basis: 100%; margin: 0; accent-color: var(--gui-accent); }
+.gui__row input[type=color] { width: 40px; height: 26px; padding: 0; border: 0; border-radius: 6px; background: none; cursor: pointer; }
+.gui__row--mode { display: grid; justify-content: stretch; }
+.gui__modes { display: flex; flex-wrap: wrap; gap: 4px; }
+.gui__modes button { padding: 5px 10px; border: 0; border-radius: 6px; background: #ffffff0f; color: #b1b1b1; font-size: 12px; cursor: pointer; }
+.gui__modes button[aria-pressed=true] { background: var(--gui-accent); color: #0b0f1a; font-weight: 700; }
+.gui__none, .gui__empty { margin: 8px 0 0; color: #8d8d8d; font-size: 13px; }
+.gui__empty { padding: 24px 16px; }
+.gui__themes { display: grid; gap: 6px; align-content: start; max-width: 460px; padding: 16px; overflow-y: auto; }
+.gui__themelist { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.gui__theme { display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; border: 1px solid #ffffff14; border-radius: 10px; background: #ffffff0a; color: #fff; font-weight: 600; cursor: pointer; }
+.gui__theme[aria-checked=true] { border-color: var(--gui-accent); background: color-mix(in srgb, var(--gui-accent) 16%, transparent); }
+.gui__swatch { width: 16px; height: 16px; border-radius: 50%; }
+@media (max-width: 900px) {
+  .gui { grid-template-columns: 1fr; height: auto; }
+  .gui__side { flex-direction: row; align-items: center; padding: 10px; border-right: 0; border-bottom: 1px solid #ffffff0f; overflow-x: auto; }
+  .gui__brand { display: none; }
+  .gui__cats { display: flex; }
+  .gui__cat { flex: none; height: 36px; padding: 0 12px; }
+  .gui__cat--themes { margin-top: 0; }
+  .gui__mods { grid-template-columns: 1fr; max-height: 480px; }
+}
+.gui--loading { display: block; }
+
+/* ClickGUI preview: Menu.java layout, with only module controls interactive. */
+.gui { --gui-accent: #4d88ff; display: grid; grid-template-columns: 74px minmax(0,1fr); height: 600px; overflow: hidden; border: 1px solid #ffffff18; border-radius: 11px; background: linear-gradient(125deg,#101a2cdd,#0a1020f2); color: #eef4ff; font: 500 13px/1.35 var(--body); box-shadow: 0 28px 80px #07152e66; }
+.gui__side { display:flex; flex-direction:column; align-items:center; gap:12px; padding:12px 7px; background:#111b2c9e; border-right:1px solid #ffffff12; }
+.gui__brand { display:grid; place-items:center; width:48px; height:48px; padding:0; border-radius:10px; background:#142440; }
+.gui__brand img { width:30px; height:30px; object-fit:contain; } .gui__brand span { display:none; }
+.gui__cats,.gui__extra { display:grid; gap:6px; width:100%; } .gui__cat,.gui__extraItem { position:relative; display:grid; place-items:center; width:48px; height:42px; margin:auto; padding:0; border:0; border-radius:9px; background:transparent; color:#687891; }
+.gui__cat { cursor:pointer; } .gui__cat img,.gui__extraItem img { width:22px; height:22px; object-fit:contain; opacity:.68; } .gui__cat span,.gui__extraItem span { position:absolute; left:57px; z-index:3; display:none; white-space:nowrap; padding:5px 8px; border-radius:5px; background:#16243b; color:#dce8ff; box-shadow:0 5px 16px #0008; } .gui__cat:hover span { display:block; }
+.gui__cat:hover,.gui__cat[aria-pressed=true] { background:#263a5c; color:#fff; } .gui__cat[aria-pressed=true]::before { content:''; position:absolute; left:-7px; width:3px; height:24px; border-radius:2px; background:var(--gui-accent); box-shadow:0 0 10px var(--gui-accent); } .gui__cat[aria-pressed=true] img { opacity:1; filter:drop-shadow(0 0 5px var(--gui-accent)); } .gui__cat small { display:none; }
+.gui__sideRule { width:38px; height:1px; margin:2px 0; background:#ffffff13; } .gui__extra { margin-top:auto; } .gui__extraItem { opacity:.72; } .gui__user { display:grid; place-items:center; gap:3px; width:48px; padding-top:10px; border-top:1px solid #ffffff13; color:#c7d4e8; font-size:9px; text-align:center; } .gui__user strong,.gui__user small { display:block; max-width:48px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .gui__user small { color:#71809b; font-size:8px; } .gui__avatar { display:grid; place-items:center; width:26px; height:26px; border-radius:7px; background:linear-gradient(135deg,#4579dd,#1b2944); color:#fff; font-weight:800; }
+.gui__main { display:flex; min-width:0; flex-direction:column; background:#14213ab0; } .gui__header { padding:14px 14px 8px; border-bottom:1px solid #ffffff11; } .gui__headerTop { display:flex; align-items:center; gap:12px; min-width:0; } .gui__crumb { display:flex; align-items:center; gap:8px; min-width:118px; color:#d5e0f1; } .gui__crumb img { width:21px; height:21px; object-fit:contain; }
+.gui__search { display:flex; align-items:center; gap:7px; width:150px; height:25px; padding:0 8px; border:1px solid #ffffff12; border-radius:6px; background:#081329a8; } .gui__search img { width:13px; height:13px; opacity:.7; } .gui__search input { width:100%; min-width:0; padding:0; border:0; outline:0; background:transparent; color:#fff; font:inherit; font-size:11px; } .gui__search input::placeholder { color:#77869e; } .gui__result { margin-left:auto; color:#6e83a4; font-size:10px; white-space:nowrap; }
+.gui__subtabs { display:flex; gap:5px; margin:11px 0 0 29px; overflow-x:auto; } .gui__subtabs button { padding:5px 10px; border:1px solid transparent; border-radius:5px; background:#26354d99; color:#8796ad; font:inherit; font-size:11px; cursor:pointer; } .gui__subtabs button[aria-pressed=true] { border-color:var(--gui-accent); background:#2d5895; color:#fff; box-shadow:0 0 9px #397cff45; }
+.gui__workspace { display:grid; grid-template-columns:minmax(0,1fr) 280px; min-height:0; flex:1; gap:10px; padding:10px; } .gui__modulePane,.gui__settingsPane { min-width:0; min-height:0; overflow:hidden; border:1px solid #ffffff13; border-radius:8px; background:#17243db0; } .gui__mods { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-content:start; gap:9px; height:100%; overflow:auto; padding:9px; scrollbar-width:thin; scrollbar-color:#4977bd transparent; }
+.gui__mod { position:relative; display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:start; min-width:0; min-height:69px; padding:11px 10px; border:1px solid transparent; border-radius:8px; background:#1b2a46c9; transition:border-color .15s,background .15s; } .gui__mod:hover { background:#223454e0; border-color:#ffffff16; } .gui__mod--selected { border-color:var(--gui-accent); box-shadow:0 0 8px #397cff35; } .gui__mod--on { background:#1d3151dd; } .gui__modButton { display:grid; min-width:0; gap:5px; padding:0; border:0; background:transparent; color:inherit; text-align:left; cursor:pointer; } .gui__modButton strong { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13px; } .gui__modButton span { display:-webkit-box; overflow:hidden; color:#8392aa; font-size:10px; line-height:1.35; -webkit-line-clamp:2; -webkit-box-orient:vertical; } .gui__bind { margin:0 8px; padding:4px 6px; border-radius:4px; background:#0e1a30; color:#6c84aa; font:10px var(--mono); }
+.gui__switch { position:relative; flex:none; width:32px; height:17px; margin-top:1px; padding:0; border:0; border-radius:10px; background:#0b1425; cursor:pointer; } .gui__switch span { position:absolute; top:3px; left:3px; width:11px; height:11px; border-radius:50%; background:#64728a; transition:transform .15s,background .15s; } .gui__switch[aria-checked=true] { background:var(--gui-accent); } .gui__switch[aria-checked=true] span { transform:translateX(15px); background:#eef5ff; }
+.gui__settingsPane { overflow:auto; padding:10px; scrollbar-width:thin; scrollbar-color:#4977bd transparent; } .gui__settingsTitle { display:flex; justify-content:space-between; padding:2px 5px 11px; border-bottom:1px solid #ffffff12; color:#ecf4ff; font-weight:700; } .gui__settingsTitle span { color:var(--gui-accent); } .gui__settingsList { display:grid; gap:6px; padding-top:9px; } .gui__settingRow,.gui__settingSlider,.gui__settingMode { display:grid; gap:9px; padding:10px; border-radius:6px; background:#1d2b45c9; color:#b9c6d9; font-size:11px; } .gui__settingRow { grid-template-columns:1fr auto; align-items:center; } .gui__settingRow .gui__switch { transform:scale(.8); transform-origin:right center; } .gui__settingSlider>span,.gui__settingMode>span { display:flex; justify-content:space-between; gap:8px; } .gui__settingSlider output,.gui__settingMode b { color:var(--gui-accent); font-weight:600; } .gui__settingSlider input { width:100%; height:4px; margin:2px 0; appearance:none; border-radius:4px; background:linear-gradient(90deg,var(--gui-accent) var(--fill,50%),#0d192d var(--fill,50%)); } .gui__settingSlider input::-webkit-slider-thumb { width:10px; height:10px; appearance:none; border:2px solid #e9f2ff; border-radius:50%; background:var(--gui-accent); } .gui__settingMode>div { display:flex; flex-wrap:wrap; gap:4px; } .gui__settingMode button { padding:4px 7px; border:0; border-radius:4px; background:#111d32; color:#7d8ba2; font:inherit; font-size:10px; cursor:pointer; } .gui__settingMode button[aria-pressed=true] { background:var(--gui-accent); color:#fff; } .gui__settingsBlank { display:grid; place-items:center; height:80%; color:#536987; text-align:center; } .gui__settingsBlank span { font-size:26px; } .gui__settingsBlank p,.gui__none,.gui__empty { color:#71819a; font-size:11px; }
+@media (max-width:900px) { .gui { grid-template-columns:1fr; height:auto; min-height:620px; } .gui__side { flex-direction:row; align-items:center; overflow-x:auto; padding:9px; } .gui__brand { flex:none; } .gui__cats,.gui__extra { display:flex; width:auto; flex:none; } .gui__sideRule,.gui__user { display:none; } .gui__cat,.gui__extraItem { flex:none; margin:0; } .gui__workspace { grid-template-columns:1fr; } .gui__settingsPane { min-height:260px; } } @media (max-width:560px) { .gui__headerTop { flex-wrap:wrap; } .gui__crumb { min-width:100px; } .gui__search { flex:1; } .gui__result { display:none; } .gui__mods { grid-template-columns:1fr; } }

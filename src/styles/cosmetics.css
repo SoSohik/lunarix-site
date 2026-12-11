@@ -74,3 +74,65 @@
   .cos-account .h2 { font-size: 28px; line-height: 1.15; }
   .cosmetics .btn { white-space: normal; height: auto; min-height: 44px; padding-top: 12px; padding-bottom: 12px; line-height: 1.3; }
 }
+
+/* Wardrobe: 3D player on the left (sticky), catalog tiles on the right. Same Candy Orbit tokens. */
+.wardrobe { display: grid; grid-template-columns: minmax(300px, 5fr) minmax(0, 7fr); gap: 28px; align-items: start; }
+.wardrobe__stage { position: sticky; top: 96px; display: grid; gap: 14px; padding: 20px; border-radius: var(--r-lg); background: var(--surface-1); box-shadow: var(--shadow-1); min-width: 0; }
+.wardrobe__modes { width: 100%; }
+.wardrobe__modes .btn { flex: 1; }
+.wardrobe__modes [aria-pressed=true], .wardrobe__skin [aria-pressed=true] { background: var(--surface-3); color: var(--lime); }
+.stage3d { position: relative; height: 420px; border-radius: var(--r-md); background: radial-gradient(60% 50% at 50% 88%, #2f5fff38, transparent 70%), var(--bg-2); cursor: grab; touch-action: pan-y; user-select: none; overflow: hidden; }
+.stage3d:active { cursor: grabbing; }
+.stage3d canvas { display: block; width: 100%; height: 100%; }
+.stage3d__status { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; }
+.wardrobe__hint { margin: 0; text-align: center; }
+.wardrobe__turn { display: flex; align-items: center; gap: 10px; }
+.wardrobe__turn input { flex: 1; min-width: 0; accent-color: var(--lime); }
+.wardrobe__label { margin: 6px 0 0; }
+.wardrobe__worn { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.wardrobe__worn li { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 8px; border-radius: var(--r-sm); background: var(--bg-2); min-width: 0; }
+.wardrobe__worn li > span:not(.thumb) { display: grid; gap: 2px; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.wardrobe__worn .thumb { width: 52px; height: 52px; flex: none; border-radius: var(--r-xs); }
+.wardrobe__worn .iconbtn { width: 36px; height: 36px; font-size: 20px; flex: none; }
+.wardrobe__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.wardrobe__actions > p { margin: 0; flex-basis: 100%; }
+.wardrobe__skin > summary { color: var(--lilac); cursor: pointer; font-weight: 600; padding: 6px 0; }
+.wardrobe__skin p { margin: 8px 0; }
+.wardrobe__skinrow { display: flex; flex-wrap: wrap; gap: 8px; }
+.wardrobe__skinrow .cos-upload { width: auto; }
+.wardrobe__catalog { min-width: 0; }
+.wardrobe__tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px; margin: 20px 0; border-radius: var(--r-md); background: var(--bg-2); width: fit-content; max-width: 100%; }
+.wardrobe__tab { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px; border: 0; border-radius: var(--r-pill); background: none; color: var(--muted); font-weight: 700; font-size: 15px; cursor: pointer; transition: background .2s, color .2s; }
+.wardrobe__tab span { padding: 2px 8px; border-radius: var(--r-pill); background: var(--surface-2); font-size: 12px; color: var(--faint); }
+.wardrobe__tab:hover { color: var(--text); }
+.wardrobe__tab[aria-selected=true] { background: var(--lime); color: var(--lime-ink); }
+.wardrobe__tab[aria-selected=true] span { background: #06122022; color: var(--lime-ink); }
+.wardrobe__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.wtile { position: relative; display: grid; gap: 8px; width: 100%; padding: 10px 10px 14px; border: 0; border-radius: var(--r-md); background: var(--surface-1); color: var(--text); text-align: left; cursor: pointer; box-shadow: var(--shadow-1); transition: transform .2s var(--ease), background .2s, box-shadow .2s; }
+.wtile:hover { transform: translateY(-3px); background: var(--surface-2); }
+.wtile[aria-pressed=true] { background: var(--surface-2); box-shadow: inset 0 0 0 2px var(--lime), var(--shadow-1); }
+.wtile__name { padding: 0 4px; font-weight: 700; font-size: 14px; line-height: 1.3; overflow-wrap: anywhere; }
+.wtile__tags { position: absolute; top: 14px; left: 14px; display: flex; gap: 6px; }
+.wtile__tags .chip { padding: 5px 10px; font-size: 11px; }
+.thumb { display: grid; place-items: center; aspect-ratio: 1; width: 100%; border-radius: var(--r-sm); background: radial-gradient(70% 60% at 50% 60%, #2f5fff2e, transparent 70%), var(--bg-2); overflow: hidden; }
+.thumb img { width: 100%; height: 100%; object-fit: contain; }
+.thumb__raw { image-rendering: pixelated; padding: 14%; }
+.thumb__wait { width: 30%; aspect-ratio: 1; border-radius: 50%; background: var(--surface-2); animation: thumbpulse 1.2s ease-in-out infinite alternate; }
+@keyframes thumbpulse { to { opacity: .35; } }
+.wardrobe__sync { margin: 20px 0 0; max-width: 640px; }
+@media (max-width: 960px) {
+  .wardrobe { grid-template-columns: 1fr; }
+  .wardrobe__stage { position: static; }
+  .stage3d { height: 360px; }
+}
+@media (max-width: 560px) {
+  .wardrobe__stage { padding: 14px; }
+  .stage3d { height: 320px; }
+  .wardrobe__grid { gap: 8px; }
+  .wtile { padding: 6px 6px 10px; border-radius: var(--r-sm); }
+  .wtile__name { font-size: 12px; }
+  .wtile__tags { top: 8px; left: 8px; }
+  .wtile__tags .chip { padding: 3px 7px; font-size: 10px; }
+  .wardrobe__tabs { width: 100%; }
+  .wardrobe__tab { padding: 0 12px; font-size: 14px; }
+}
