@@ -1,5 +1,5 @@
 import { createMockChat } from './chat'
-import { clientItemId, gameLoadout, toLoadout, type GameLoadout } from './cosmetics'
+import { checkOutfit, clientItemId, gameLoadout, toLoadout, type GameLoadout } from './cosmetics'
 import { CLIENT_COSMETICS } from '../../data/clientCosmetics'
 import { daysLeft } from '../subscription'
 import { validEmail, validUsername } from '../profile'
@@ -113,6 +113,13 @@ export function createMockBackend(store: Store = browserStore, now: () => Date =
         if (!item) throw new Error('invalid_selection')
         worn[type] = item.index
       }
+      s.cosmetics ??= {}; s.cosmetics[u.id] = { worn, revision: revision + 1 }; save(s)
+      return toLoadout(worn, revision + 1)
+    },
+    async saveLoadout(_owner, wanted, revision) {
+      const s = load(), { u } = me(s), row = s.cosmetics?.[u.id] ?? { worn: {}, revision: 0 }
+      if (row.revision !== revision) throw new Error('stale_revision')
+      const worn = checkOutfit(wanted, gameLoadout(row.worn))
       s.cosmetics ??= {}; s.cosmetics[u.id] = { worn, revision: revision + 1 }; save(s)
       return toLoadout(worn, revision + 1)
     },
